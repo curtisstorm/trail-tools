@@ -36,7 +36,7 @@ problem it solves, a screenshot, the live link, and how it was built with AI.
 ## Repository layout
 
 ```
-index.html            Portfolio landing page (lists every tool)
+index.html            Landing page (lists every tool)
 assets/css/trail.css  Shared theme: colors, type, cards, forms
 assets/js/trail.js    Shared script: hides the header when embedded
 tools/<tool-name>/    One folder per tool, with its own README
