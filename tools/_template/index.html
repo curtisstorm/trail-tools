@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Change the title and description for your tool. -->
+  <title>Tool template | Trail Tools</title>
+  <meta name="description" content="Starting point for a new trail tool.">
+  <!-- Shared theme and script. Tools live two folders down, so the path starts with ../../ -->
+  <link rel="stylesheet" href="../../assets/css/trail.css">
+  <script src="../../assets/js/trail.js"></script>
+  <!-- Tool-only styles go in this file. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../">Trail Tools</a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../../#tools">All tools</a>
+        <a href="https://github.com/curtisstorm/trail-tools/tree/main/tools/_template">Code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <span class="tag">Template</span>
+      <h1>Tool template</h1>
+      <p>
+        Copy this folder to start a new tool. This example reads a small
+        GeoJSON file of trail segments and adds up their length.
+      </p>
+
+      <section class="panel" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Example: trail segments</h2>
+        <p id="status">Loading data…</p>
+        <ul id="segment-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Part of <a href="../../">Trail Tools</a> by Curtis Storm.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

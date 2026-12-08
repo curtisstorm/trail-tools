@@ -1,0 +1,6 @@
+/* Styles for this tool only. Use the shared variables from assets/css/trail.css,
+   for example var(--color-forest), so the tool matches the rest of the set. */
+
+#segment-list li {
+  margin-bottom: var(--space-1);
+}

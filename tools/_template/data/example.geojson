@@ -1,0 +1,15 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Example segment A", "status": "built", "length_mi": 1.2 },
+      "geometry": { "type": "LineString", "coordinates": [[-105.2705, 40.015], [-105.2650, 40.0185], [-105.2590, 40.0210]] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Example segment B", "status": "planned", "length_mi": 0.8 },
+      "geometry": { "type": "LineString", "coordinates": [[-105.2590, 40.0210], [-105.2540, 40.0240]] }
+    }
+  ]
+}
