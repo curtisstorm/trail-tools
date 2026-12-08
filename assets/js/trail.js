@@ -2,7 +2,7 @@
 // Keep it small: anything tool-specific belongs in that tool's folder.
 
 (function () {
-  // When the page runs inside an iframe (for example on the WordPress site),
+  // When the page runs inside an iframe (for example on a WordPress page),
   // add a class so the shared CSS can hide the site header and footer.
   // Adding ?embed=1 to the URL forces the same look for testing.
   var inFrame = false;

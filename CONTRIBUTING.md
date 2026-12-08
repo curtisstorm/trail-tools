@@ -13,7 +13,7 @@ point here, so keep every rule in this one file.
 - Open a pull request (PR) into `main`. Say what changed, why, and which AI
   tool helped. Add a screenshot when anything visible changed.
 - Keep a PR to one idea: one new tool, one fix, or one style change.
-- Curtis reviews and merges. Agents do not merge their own PRs.
+- The repo owner reviews and merges. Agents do not merge their own PRs.
 
 ## 2. One folder per tool
 
@@ -68,7 +68,7 @@ Also include the iframe snippet for embedding and a short table of the data file
   `trail.css` in its own PR.
 - Use the shared pieces: `.site-header`, `.container`, `.panel`, `.card`,
   `.tag` (`map`, `planner`, `tracker`), `.button`.
-- Pages must work inside an iframe on the WordPress site. `trail.js` hides the
+- Pages must work inside an iframe on another site (for example a WordPress page). `trail.js` hides the
   header and footer when embedded. Test with `?embed=1` on the URL.
 - Pages must work on a phone.
 

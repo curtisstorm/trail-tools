@@ -274,7 +274,7 @@ textarea {
 
 /* ---------- Embedded mode ----------
    trail.js adds .is-embedded to <html> when a page runs inside an iframe
-   (for example on the WordPress site). The site header and footer hide so
+   (for example on a WordPress page). The site header and footer hide so
    the tool fills the frame. */
 
 .is-embedded .site-header,
