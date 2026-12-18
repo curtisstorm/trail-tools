@@ -39,7 +39,8 @@ need goes in `assets/`.
 
 When a tool is added, also:
 
-- add a card for it in the Tools section of `index.html`, and
+- add a card for it in the Tools section of `index.html` (real tools only, no
+  placeholder cards for ideas), and
 - add a row for it in the tools table in the root `README.md`.
 
 ## 3. Data files: GeoJSON or CSV

@@ -1,7 +1,7 @@
 # Trail Tools
 
-Small web tools for trail projects: maps, planners, calculators, and trackers that
-make trail work easier to plan, explain, and share. Each tool is a single web page.
+Web tools for trail projects that make trail work easier to plan, explain, and share.
+Each tool is a single web page.
 
 Designed and specified by Curtis Storm. Code written with AI assistance (Claude).
 
@@ -17,10 +17,7 @@ pages anyone can click through, and the repo history shows how each one was buil
 
 | Tool | Type | What it does | Status |
 | --- | --- | --- | --- |
-| [Tool template](tools/_template/) | Template | The starting point every tool is copied from | Ready |
-| Trail map | Map | Segments and work sites of a trail project | Planned |
-| Work day planner | Planner | Crew, tools, and time for a work day | Planned |
-| Project tracker | Tracker | Progress, volunteer hours, and miles built | Planned |
+| Trail Bridge Decking Calculator | Calculator | Plans the deck boards for a pedestrian or bike trail bridge: board size, gap, buy list, cuts, and a dimensioned plan | In progress |
 
 Each tool has its own folder under [`tools/`](tools/) with a README that covers the
 problem it solves, a screenshot, the live link, and how it was built with AI.
