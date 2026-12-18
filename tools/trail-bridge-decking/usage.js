@@ -13,7 +13,7 @@ const UPDATE_DELAY_MS = 3000;
 // Only the live site logs. Local copies and PR previews (hosts with "--") do not.
 function liveSite() {
   const h = location.hostname;
-  return (h === PROJECT + '.web.app' || h === PROJECT + '.firebaseapp.com') && !/[?&]nolog=1\b/.test(location.search);
+  return (h === PROJECT + '.web.app' || h === PROJECT + '.firebaseapp.com') && !/[?&](nolog|print)=1\b/.test(location.search);
 }
 
 function randomCode() {
@@ -92,6 +92,10 @@ export function createUsageLog() {
       if (!snap || JSON.stringify(snap) === lastSent) { clearTimeout(timer); return; }
       clearTimeout(timer);
       timer = setTimeout(() => send('update', snap), UPDATE_DELAY_MS);
+    },
+    // A plan was emailed ("pdf") or the person asked to join the list ("signup").
+    event(name, snap) {
+      send(name, snap);
     },
     // Reset was pressed: the next calculation is a new bridge.
     reset() {

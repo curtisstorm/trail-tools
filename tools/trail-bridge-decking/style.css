@@ -5,3 +5,26 @@ input,select{font:inherit}
 .tt-expand{background:#fff;transition:background-color .2s,box-shadow .2s}.tt-expand svg{stroke:#2C3E50;transition:stroke .2s}.tt-expand:hover,.tt-expand:focus-visible{background:#1f2a38;box-shadow:3px 3px 0 #2b3238}.tt-expand:hover svg,.tt-expand:focus-visible svg{stroke:#fff}.tt-zbtn{background:#fff;color:#1f2a38;border:2px solid #1f2a38;transition:background-color .2s,color .2s}.tt-zbtn:hover,.tt-zbtn:focus-visible{background:#1f2a38;color:#fff}.tt-zbtn-solid{background:#1f2a38;color:#fff;border:2px solid #1f2a38;transition:background-color .2s,border-color .2s,color .2s}.tt-zbtn-solid:hover,.tt-zbtn-solid:focus-visible{background:#0b1118;border-color:#0b1118;color:#fff}.tt-help{background:#fff;color:#2f5d3a;border:1.5px solid #2f5d3a;transition:background-color .2s,color .2s}.tt-help:hover,.tt-help:focus-visible{background:#2f5d3a;color:#fff}.tt-rs-h2{font-family:var(--font-heading,'Barlow Semi Condensed','Arial Narrow',sans-serif);font-weight:700;color:#2C3E50;font-size:26px;line-height:1.2;margin:0 0 14px}.tt-rs-tag{display:inline-block;font-family:var(--font-body,'Sora',sans-serif);font-size:12px;font-weight:700;color:#fff;background:#2f5d3a;border-radius:4px;padding:2px 8px;margin-right:8px;vertical-align:4px}.tt-rs-h3{font-family:var(--font-heading,'Barlow Semi Condensed','Arial Narrow',sans-serif);font-weight:700;color:#2C3E50;font-size:19px;margin:18px 0 8px}.tt-rs-dl{margin:0;font-size:15px}.tt-rs-row{display:grid;grid-template-columns:180px 1fr;border-top:1px solid #dee1e4}.tt-rs-row dt,.tt-rs-row dd{padding:9px 0;margin:0}.tt-rs-row dt{color:#55606a;padding-right:12px}.tt-rs-row dd{font-weight:600;color:#2b3238}.tt-rs-row dd div+div{margin-top:4px}.tt-rs-hr{border:0;border-top:2px solid #2C3E50;margin:26px 0 20px}.tt-rs-table{width:100%;border-collapse:collapse;font-size:15px}.tt-rs-table th{text-align:left;color:#55606a;font-weight:600;font-size:13px;padding:8px;border-bottom:1px solid #dee1e4}.tt-rs-table td{padding:10px 8px;border-bottom:1px solid #dee1e4;vertical-align:top}.tt-rs-num{font-family:'Courier Prime',ui-monospace,monospace;font-size:17px;font-weight:700;color:#2C3E50}.tt-rs-cut{flex:1 1 240px;min-width:0;border-top:1px solid #dee1e4;padding:12px 0 10px}.tt-rs-tot{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px;font-size:14px;color:#55606a}.tt-rs-tot b{display:block;font-size:20px;color:#2C3E50}.tt-rs-tot div:last-child b{font-size:16px;line-height:1.5}.tt-rs-ol{margin:0;padding-left:22px;font-size:15px;line-height:1.55;color:#2b3238}.tt-rs-ol li{padding:6px 0 6px 4px;border-top:1px solid #dee1e4}.tt-rs-ol li:first-child{border-top:0}@media (max-width:560px){.tt-rs-row{grid-template-columns:1fr}.tt-rs-row dt{padding-bottom:0}.tt-rs-row dd{padding-top:2px}.tt-rs-h2{font-size:23px}}.only-narrow{display:none}@media (max-width:700px){.only-narrow{display:block}}input[type=checkbox]{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:20px;height:20px;min-width:20px;min-height:20px;flex:none;margin:0;border:1.5px solid #55606a;border-radius:3px;background:#fff center/14px 14px no-repeat;cursor:pointer;vertical-align:middle}input[type=checkbox]:checked{background-color:#2f5d3a;border-color:#2f5d3a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}input[type=checkbox]:focus-visible{outline:2px solid #2f5d3a;outline-offset:2px}
 
 .tt-credit{margin:12px 0 0;font-size:13px;color:#55606a}
+
+/* PDF layout: the email service opens this page with ?print=1 and prints it. */
+.is-print .pdf-hide{display:none!important}
+.is-print body,.is-print #app>div{background:#fff!important;min-height:0!important}
+.is-print main{max-width:none!important;padding:0!important}
+.is-print #results{flex-basis:100%!important}
+.is-print #results *{color:#000!important;border-color:transparent!important}
+.is-print .pdf-fig,.is-print .tt-rs{border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;background:#fff!important}
+.is-print .pdf-fig>div:first-child{border-bottom:0!important}
+.is-print svg{background:#fff!important}
+.is-print .tt-rs{break-before:page}
+.is-print #results .tt-rs-hr{border-top:1px solid #000!important}
+.is-print #results .tt-rs-tag{background:none!important;border:1.5px solid #000!important;padding:0 6px!important}
+.is-print .tt-rs-row{border-top:0!important}
+.is-print .tt-rs-table th,.is-print .tt-rs-table td{border:0!important}
+.is-print .tt-rs-cut{border-top:0!important;break-inside:avoid}
+.is-print .tt-rs-ol li{break-inside:avoid}
+/* Black and white drawing images: white fills, black lines. */
+.is-bw #pdf-top rect,.is-bw #pdf-side rect{fill:#fff!important}
+.is-print #pdf-top,.is-print #pdf-side,.is-print #pdf-top *,.is-print #pdf-side *{background-color:#fff!important}
+.is-print .tt-rs-h3{break-after:avoid}
+.is-print .pdf-note{display:block!important}
+.pdf-note{display:none}
