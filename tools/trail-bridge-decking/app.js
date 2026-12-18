@@ -1,5 +1,8 @@
 // Trail Bridge Decking Calculator: inputs, calculations and drawing values.
 import { DCLogic, mount } from './template.js';
+import { createUsageLog } from './usage.js';
+
+const usageLog = createUsageLog();
 
 // Email features stay hidden until the email service is live.
 const EMAIL_ENABLED = false;
@@ -50,6 +53,7 @@ class Calculator extends DCLogic {
   componentDidMount() { window.addEventListener('keydown', this._onKey); window.addEventListener('wheel', this._onWheel, { passive: false, capture: true }); }
   componentWillUnmount() { window.removeEventListener('keydown', this._onKey); window.removeEventListener('wheel', this._onWheel, { capture: true }); if (this._sc) this._sc.removeEventListener('wheel', this._onWheel); }
   componentDidUpdate() {
+    if (this.state.shown) usageLog.changed(this._usage);
     if (this._pending && this._sc) { this._sc.scrollLeft = this._pending.left; this._sc.scrollTop = this._pending.top; this._pending = null; }
   }
   restartGesture() {
@@ -643,6 +647,35 @@ class Calculator extends DCLogic {
     function totSetter(fk, ik) { return function (e) { var v = e.target.value; if (v === '') return; v = Math.max(0, +v); var ft = Math.floor(v / 12), o = {}; o[fk] = ft; o[ik] = Math.round((v - ft * 12) * 100) / 100; self.setState(o); }; }
     function setter(k) { return function (e) { var v = e.target.value; if (/In$/.test(k) && v !== '' && +v > 12) { v = 12; e.target.value = 12; } var o = {}; o[k] = v; self.setState(o); }; }
 
+    // Snapshot for the anonymous usage log (usage.js). Null while results are hidden.
+    self._usage = null;
+    if (hasUse && !blocked) {
+      var nomW = +sz.name.split('x')[1], nomT = +sz.name.split('x')[0], stockBuy = [];
+      if (buy && buy.custom) stockBuy.push({ qty: r.n, ft: Math.round(boardLen / 12 * 1000) / 1000 });
+      else if (buy) {
+        if (buy.qty) stockBuy.push({ qty: buy.qty, ft: buy.ft });
+        if (buy.extra) stockBuy.push({ qty: 1, ft: buy.extra.ft });
+      }
+      var bf = 0;
+      stockBuy.forEach(function (b) { bf += b.qty * nomT * nomW * b.ft / 12; });
+      var r3 = function (v) { return Math.round(v * 1000) / 1000; };
+      self._usage = {
+        inputs: {
+          trailUse: S.use, lumber: S.mode, thickness: S.mode === 'mill' ? S.thick : null,
+          lengthIn: r3(L), widthIn: r3(W), units: S.units, optimize: S.opt === 'gap' ? 'fewest-cuts' : 'choose-width',
+          boardPicked: S.opt === 'board' ? S.size : null, stockLengthsFt: STOCKS,
+          wetShrinkage: wet, ada60: S.use === 'ada' ? !!S.ada60 : null, adaException: S.use === 'ada' ? !!S.adaEx : null,
+          millCutsToWidth: S.mode === 'mill' ? !!S.custom : null
+        },
+        results: {
+          boardSize: sz.name, boards: r.n, spacerIn: r3(spacer), fitsGapRange: !!r.fits,
+          rippedBoards: rip ? (rip.both ? 2 : 1) : 0, ripWidthIn: rip ? r3(rip.x) : null,
+          crosscuts: buy ? buy.cuts : null, stockBought: stockBuy,
+          boardFeet: r3(bf), deckAreaSqFt: r3(L * W / 144), lengthFt: r3(L / 12)
+        }
+      };
+    }
+
     return {
       storeOn: S.mode === 'store' ? 'true' : 'false', millOn: S.mode === 'mill' ? 'true' : 'false', gapOn: S.opt === 'gap' ? 'true' : 'false', boardOn: S.opt === 'board' ? 'true' : 'false',
       storeStyle: S.mode === 'store' ? on : off, millStyle: S.mode === 'mill' ? on : off,
@@ -714,10 +747,12 @@ class Calculator extends DCLogic {
       toggleWet: function () { self.setState({ wet: !S.wet, wetAuto: false }); },
       calculate: function () {
         if (!S.use || blocked) { self.setState({ tried: true }); if (S.use && adaNarrow) { var aw = document.getElementById('ada-width-warn'); if (aw) aw.scrollIntoView({ behavior: 'smooth', block: 'center' }); var wf = document.querySelector('input[aria-label^="Width"]'); if (wf) wf.focus({ preventScroll: true }); return; } if (S.use && tooWide) { var mw = document.getElementById('max-width-warn'); if (mw) mw.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } if (S.use && needThick) { var tg = document.getElementById('thick-group'); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } if (S.use && (noLength || noWidth)) { var lf = document.querySelector('input[aria-label^="' + (noLength ? 'Length' : 'Width') + '"]'); if (lf) { lf.scrollIntoView({ behavior: 'smooth', block: 'center' }); lf.focus({ preventScroll: true }); } return; } if (S.use) return; var sel = document.querySelector('#inputs select'); if (sel) sel.focus(); return; }
-        self.setState({ calcs: (S.calcs || 0) + 1, shown: true }); // one counted calculation; the usage log hooks in here
+        self.setState({ calcs: (S.calcs || 0) + 1, shown: true }); // one counted calculation
+        usageLog.calculate(self._usage);
         var el = document.getElementById('results'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       },
       reset: function () {
+        usageLog.reset();
         self.setState({ mode: 'store', lenFt: '', lenIn: '', widFt: '', widIn: '', use: '', size: '2x6', opt: 'gap', wet: false, stocks: [8, 10, 12, 16], custom: false, tried: false, shown: false, wetAuto: false, adaEx: false, ada60: false, showStr: true, rot: false, thick: 0, projName: '', email: '', optIn: false, agree: false, sent: '', emailTried: false });
         var el = document.getElementById('inputs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       },

@@ -109,6 +109,8 @@ Then open http://localhost:8000 in a browser.
   and `LICENSE` are not published.
 - `.github/workflows/firebase-hosting-pull-request.yml` builds the preview link for each PR.
 - `.github/workflows/firebase-hosting-merge.yml` publishes `main` to the live site.
+- HTML, JavaScript and CSS are served with `Cache-Control: no-cache`, so browsers
+  check for a newer version on every visit.
 - The deploy key is the GitHub secret `FIREBASE_SERVICE_ACCOUNT_TRAIL_TOOLS`. Only the
   repo owner manages it. Never print it, copy it, or move it into a file.
 - To undo a bad release, roll back to the previous version in the Firebase console
