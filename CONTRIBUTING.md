@@ -8,7 +8,7 @@ point here, so keep every rule in this one file.
 
 - Never commit straight to `main`. Merging into `main` publishes the live site.
 - Make a branch for each change, named for what it does, for example
-  `add-trail-map` or `fix-planner-totals`. AI agents may use their own prefix,
+  `fix-gap-rounding`. AI agents may use their own prefix,
   such as `claude/...`.
 - Open a pull request (PR) into `main`. Say what changed, why, and which AI
   tool helped. Add a screenshot when anything visible changed.
@@ -22,14 +22,14 @@ point here, so keep every rule in this one file.
 ## 2. One folder per tool
 
 Every tool lives in its own folder under `tools/`, named in lowercase with
-hyphens, for example `tools/trail-map/`. Start by copying `tools/_template/`.
+hyphens, for example `tools/trail-bridge-decking/`.
 
 ```
-tools/trail-map/
+tools/trail-bridge-decking/
   index.html       The tool page (the live link points here)
   app.js           The tool's JavaScript
   style.css        Styles for this tool only (optional)
-  data/            The tool's data files
+  data/            The tool's data files (optional)
   screenshot.png   Used by the README
   README.md        See section 4
 ```
@@ -43,30 +43,26 @@ When a tool is added, also:
   placeholder cards for ideas), and
 - add a row for it in the tools table in the root `README.md`.
 
-## 3. Data files: GeoJSON or CSV
+## 3. Data files
 
-- Map data (trails, segments, points, areas) is **GeoJSON**, in WGS84
-  longitude/latitude, the GeoJSON default.
-- Table data (work logs, hours, budgets) is **CSV** with a header row.
-- Keep data in the tool's `data/` folder. Use lowercase file names with hyphens.
-- Never commit private information: no volunteer names, phone numbers, emails,
-  or locations that a landowner or agency asked to keep private.
+- Keep data in the tool's `data/` folder, as CSV (with a header row) or JSON.
+  Use lowercase file names with hyphens.
+- Never commit private information: no names, phone numbers, emails, or
+  locations that a landowner or agency asked to keep private.
 - Keep files small enough to load fast in a browser (aim for under 5 MB).
 
 ## 4. Every tool has a README
 
-Copy the template's `README.md` and fill in every part:
+Each tool's `README.md` covers:
 
 1. **The problem**: what trail-work problem it solves, in plain language.
 2. **A screenshot**: `screenshot.png` in the tool folder.
 3. **The live link**: `https://trail-tools-6dcaa.web.app/tools/<tool-name>/`
-4. **How it was built with AI**: which AI tools helped, what they did, what a
-   person decided or changed, and links to the PRs.
+4. **How to use it**: the main steps.
+5. **Embedding**: the iframe snippet.
 
 End every tool README, and the tool page's footer, with this credit line:
 "Designed and specified by Curtis Storm. Code written with AI assistance (Claude)."
-
-Also include the iframe snippet for embedding and a short table of the data files.
 
 ## 5. Shared style
 
@@ -75,7 +71,7 @@ Also include the iframe snippet for embedding and a short table of the data file
   rather than new colors or fonts. If the set needs a new color, add it to
   `trail.css` in its own PR.
 - Use the shared pieces: `.site-header`, `.container`, `.panel`, `.card`,
-  `.tag` (`map`, `planner`, `tracker`), `.button`.
+  `.tag`, `.button`.
 - Pages must work inside an iframe on another site (for example a WordPress page). `trail.js` hides the
   header and footer when embedded. Test with `?embed=1` on the URL.
 - Pages must work on a phone.
@@ -84,9 +80,8 @@ Also include the iframe snippet for embedding and a short table of the data file
 
 - Plain HTML, CSS, and JavaScript. No build step, so Firebase Hosting can serve the
   files as they are.
-- A library is fine when it clearly earns its place (for example
-  [Leaflet](https://leafletjs.com/) for maps). Load it from a CDN with a pinned
-  version, and say why in the PR.
+- A library is fine when it clearly earns its place. Load it from a CDN with a
+  pinned version, and say why in the PR.
 - If a tool ever truly needs Node and a build step, discuss it in an issue first.
 - Use relative links (`../../assets/...`) so pages work both locally and on the live site.
 - No API keys or secrets in the repo. Everything here is public.
@@ -120,7 +115,7 @@ Then open http://localhost:8000 in a browser.
 ## 9. Commit messages
 
 - Start with a short summary in the present tense, for example
-  `Add trail map tool` or `Fix total miles in planner`.
+  `Add decking calculator page` or `Fix gap rounding`.
 - AI agents add a co-author line naming the AI tool at the end of the message
   (for example `Co-Authored-By: Claude <noreply@anthropic.com>`). That keeps the
   AI's part of the work visible in the history.
