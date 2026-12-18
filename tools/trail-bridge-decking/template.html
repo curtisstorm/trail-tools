@@ -1,0 +1,501 @@
+<div style="min-height: 100vh; background: #F6F7F5; color: #2b3238; font-family: var(--font-body, 'Sora', system-ui, sans-serif); font-size: 16px; line-height: 1.5">
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../">Trail Tools</a>
+    </div>
+  </header>
+
+  <main style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px">
+    <h1 style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-weight: 700; line-height: 1.2; color: #2C3E50; font-size: 48px; margin: 0 0 6px">Trail Bridge Decking Calculator</h1>
+    <p style="margin: 0 0 12px; color: #55606a; max-width: 720px">Enter the bridge length, width and trail use. Pick store-bought or sawmill lumber. The calculator finds the board size with the fewest cuts, or uses the size you choose. It sets one even gap that fits the trail use. Results include a dimensioned deck plan, a buy list, cut instructions and install steps.</p>
+    <sc-if value="{{ emailOn }}"><p style="margin: 0 0 24px; max-width: 720px; font-size: 15px; font-weight: 600; color: #1f3f27; background: #eef3e8; border-left: 4px solid #2f5d3a; border-radius: 4px; padding: 8px 12px">After you calculate, you can email yourself a PDF of the plan and images of the drawings. The form is at the bottom of the results.</p></sc-if>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+      <!-- INPUTS -->
+      <section id="inputs" aria-label="Inputs" style="flex: 1 1 360px; max-width: 360px; min-width: 0; background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 20px; display: flex; flex-direction: column; gap: 18px">
+        <label style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Trail use <span style="{{ reqStyle }}">(required)</span></span>
+          <select onChange="{{ setUse }}" value="{{ use }}" required aria-required="true" style="{{ useSelStyle }}">
+            <option value="" disabled>Select a trail use</option>
+            <sc-for list="{{ uses }}" as="u" hint-placeholder-count="4"><option value="{{ u.id }}">{{ u.label }}</option></sc-for>
+          </select>
+          <span style="{{ useNoteStyle }}">{{ useNote }}</span>
+        </label>
+        <sc-if value="{{ isAmtb }}" hint-placeholder-val="{{ false }}">
+        <div role="note" aria-label="Adaptive MTB width" style="font-size: 13px; line-height: 1.5; color: #2b3238; background: #F6F7F5; border: 1.5px solid #2b3238; border-radius: 6px; padding: 10px 12px">
+          <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Adaptive MTB bridge width</div>
+          <div style="margin-top: 6px; font-weight: 600">Adaptive MTB bridges are designed for a mountain bike experience: wide enough for three- and four-wheel bikes, with a deck that rides like the rest of the trail.</div>
+          <div style="margin-top: 6px">Adaptive bikes, including hand cycles and three- and four-wheel bikes, can be up to 38" wide. Their wheels sit side by side, so obstacles more than a few inches high block them.</div>
+          <ul style="margin: 4px 0 6px; padding-left: 18px">
+            <li>Minimum bridge width: 42" (3'6") but 48" (4') or more is preferred, especially where there are drop-offs or angled sections (Vermont Trails and Greenways Council).</li>
+            <li>KASA rates bridge width by trail difficulty, from 6' or more on the easiest trails down to about 3'3" on the most difficult. Bridges that aren't straight should be wider.</li>
+            <li>Add curbing where the bridge has side exposure, and make the entries smooth so riders keep their flow.</li>
+          </ul>
+          <div>This tool won't calculate an Adaptive MTB bridge narrower than 42" (3'6").</div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ isAda }}" hint-placeholder-val="{{ false }}">
+        <div role="group" aria-label="Recommended accessible width" style="font-size: 13px; line-height: 1.5; color: #2b3238; background: #F6F7F5; border: 1.5px solid #2b3238; border-radius: 6px; padding: 10px 12px">
+          <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer">
+            <input type="checkbox" checked="{{ ada60 }}" onChange="{{ toggleAda60 }}" style="width: 20px; height: 20px; margin: 2px 0 0; flex: none">
+            <span><span style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Use the recommended 60" (5') width minimum</span></span>
+          </label>
+          <div style="margin-top: 6px">Accessible trails need at least 3' (36") of clear width (ABA 1017.3, FSTAG 7.4.2). The ABA advisory to 1017.4 recommends 60" (5') on heavily used trails and on boardwalks and other sections above the ground, so two wheelchairs can pass. Narrower trails need a 60" x 60" passing space at least every 1,000 feet, which a bridge can't easily provide.</div>
+          <div style="margin-top: 6px; font-weight: 600">Building for adaptive mountain bikes? Pick Adaptive MTB instead. Those guidelines call for at least 42" (3'6") of width.</div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ isAda }}" hint-placeholder-val="{{ false }}">
+        <div role="group" aria-label="Accessible opening exception" style="font-size: 13px; line-height: 1.5; color: #2b3238; background: #F6F7F5; border: 1.5px solid #2b3238; border-radius: 6px; padding: 10px 12px">
+          <label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer">
+            <input type="checkbox" checked="{{ adaEx }}" onChange="{{ toggleAdaEx }}" style="width: 20px; height: 20px; margin: 2px 0 0; flex: none">
+            <span><span style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Can't meet 1/2" gaps? Allow up to 3/4"</span></span>
+          </label>
+          <div style="margin-top: 6px">The Forest Service Trail Accessibility Guidelines (FSTAG 7.4.7) allow openings up to 3/4" when 1/2" can't be met because of one of these conditions (FSTAG 7.1, ABA 1019.1):</div>
+          <ul style="margin: 4px 0 6px; padding-left: 18px">
+            <li>Terrain makes 1/2" impracticable.</li>
+            <li>Prevailing construction practices can't achieve it.</li>
+            <li>It would fundamentally alter the trail's function, purpose or setting.</li>
+            <li>Laws that protect cultural, historic or significant natural features prevent it, such as the Endangered Species Act, NEPA, the National Historic Preservation Act or the Wilderness Act.</li>
+          </ul>
+          <div>Record the reason, the condition, the date and who made the decision (FSTAG 7.2).</div>
+        </div>
+        </sc-if>
+
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px"><div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Lumber source</div><button type="button" onClick="{{ openLumberHelp }}" title="What do these lumber sources mean?" aria-label="What do these lumber sources mean?" class="tt-help" style="box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"></path><path d="M12 17.5h.01"></path></svg></button></div>
+          <div role="group" aria-label="Lumber source" style="display: flex; gap: 6px">
+            <button type="button" aria-pressed="{{ storeOn }}" onClick="{{ pickStore }}" style="{{ storeStyle }}">Store-bought<br><span style="font-size: 12px; font-weight: 400">Nominal sizes</span></button>
+            <button type="button" aria-pressed="{{ millOn }}" onClick="{{ pickMill }}" style="{{ millStyle }}">Sawmill<br><span style="font-size: 12px; font-weight: 400">Full-sawn sizes</span></button>
+          </div>
+          <sc-if value="{{ isMill }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 12px">
+            <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 17px; font-weight: 700; color: #2C3E50; margin-bottom: 6px">Board thickness <span style="{{ thickReqStyle }}">(required)</span></div>
+            <div id="thick-group" role="group" aria-label="Board thickness" style="{{ thickGroupStyle }}">
+              <button type="button" aria-pressed="{{ t2On }}" onClick="{{ pickT2 }}" style="{{ t2Style }}">2 in.</button>
+              <button type="button" aria-pressed="{{ t3On }}" onClick="{{ pickT3 }}" style="{{ t3Style }}">3 in.</button>
+            </div>
+            <sc-if value="{{ thickErr }}" hint-placeholder-val="{{ false }}">
+              <div role="alert" style="margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 1.45; color: #8a1c14; background: #fdecea; border-left: 4px solid #b3261e; border-radius: 4px; padding: 8px 10px">Choose a board thickness to see results.</div>
+            </sc-if>
+          </div>
+          </sc-if>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; gap: 8px; align-items: center">
+            <div style="flex: 1; font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Bridge length <span style="{{ lenReqStyle }}">(required)</span></div>
+            <div style="flex: 1; display: flex; align-items: center; gap: 6px">
+              <div style="width: 100%; display: flex; justify-content: flex-end">
+                <div role="group" aria-label="Units for length and width" style="display: inline-flex; border: 2px solid #2f5d3a; border-radius: 4px; overflow: hidden">
+                  <button type="button" aria-pressed="{{ ftinOn }}" onClick="{{ pickFtIn }}" style="{{ ftinStyle }}">ft &amp; in</button>
+                  <button type="button" aria-pressed="{{ inOn }}" onClick="{{ pickIn }}" style="{{ inStyle }}">in</button>
+                </div>
+              </div>
+              <span aria-hidden="true" style="visibility: hidden">in</span>
+            </div>
+          </div>
+          <sc-if value="{{ isFtIn }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; gap: 8px">
+            <label style="flex: 1; display: flex; align-items: center; gap: 6px"><input type="number" min="1" value="{{ lenFt }}" onChange="{{ setLenFt }}" aria-label="Length feet" style="width: 100%; min-height: 52px; padding: 0 10px; border: 1px solid #dee1e4; border-radius: 6px; box-sizing: border-box"><span style="color: #55606a">ft</span></label>
+            <label style="flex: 1; display: flex; align-items: center; gap: 6px"><input type="number" min="0" max="12" step="0.25" value="{{ lenIn }}" onChange="{{ setLenIn }}" aria-label="Length inches" style="width: 100%; min-height: 52px; padding: 0 10px; border: 1px solid #dee1e4; border-radius: 6px; box-sizing: border-box"><span style="color: #55606a">in</span></label>
+          </div>
+          </sc-if>
+          <sc-if value="{{ isIn }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 8px">
+            <label style="flex: 1; display: flex; align-items: center; gap: 6px"><input type="number" min="1" step="0.25" value="{{ lenTot }}" onChange="{{ setLenTot }}" aria-label="Length total inches" style="width: 100%; min-height: 52px; padding: 0 10px; border: 1px solid #dee1e4; border-radius: 6px; box-sizing: border-box"><span style="color: #55606a">in</span></label>
+          </div>
+          </sc-if>
+          <sc-if value="{{ lenErr }}" hint-placeholder-val="{{ false }}">
+            <span role="alert" style="display: block; font-size: 14px; font-weight: 600; line-height: 1.45; color: #8a1c14; background: #fdecea; border-left: 4px solid #b3261e; border-radius: 4px; padding: 8px 10px">Enter the bridge length to continue.</span>
+          </sc-if>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Bridge width <span style="{{ widReqStyle }}">(required)</span></div>
+          <sc-if value="{{ isFtIn }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; gap: 8px">
+            <label style="flex: 1; display: flex; align-items: center; gap: 6px"><input type="number" min="1" max="16" value="{{ widFt }}" onChange="{{ setWidFt }}" aria-label="Width feet" style="width: 100%; min-height: 52px; padding: 0 10px; border: 1px solid #dee1e4; border-radius: 6px; box-sizing: border-box"><span style="color: #55606a">ft</span></label>
+            <label style="flex: 1; display: flex; align-items: center; gap: 6px"><input type="number" min="0" max="12" step="0.25" value="{{ widIn }}" onChange="{{ setWidIn }}" aria-label="Width inches" style="width: 100%; min-height: 52px; padding: 0 10px; border: 1px solid #dee1e4; border-radius: 6px; box-sizing: border-box"><span style="color: #55606a">in</span></label>
+          </div>
+          </sc-if>
+          <sc-if value="{{ isIn }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 8px">
+            <label style="flex: 1; display: flex; align-items: center; gap: 6px"><input type="number" min="1" max="192" step="0.25" value="{{ widTot }}" onChange="{{ setWidTot }}" aria-label="Width total inches" style="width: 100%; min-height: 52px; padding: 0 10px; border: 1px solid #dee1e4; border-radius: 6px; box-sizing: border-box"><span style="color: #55606a">in</span></label>
+          </div>
+          </sc-if>
+          <sc-if value="{{ widErr }}" hint-placeholder-val="{{ false }}">
+            <span role="alert" style="display: block; font-size: 14px; font-weight: 600; line-height: 1.45; color: #8a1c14; background: #fdecea; border-left: 4px solid #b3261e; border-radius: 4px; padding: 8px 10px">Enter the bridge width to continue.</span>
+          </sc-if>
+          <sc-if value="{{ hasMinW }}" hint-placeholder-val="{{ false }}">
+            <span id="ada-width-warn" role="{{ adaWidRole }}" style="{{ adaWidStyle }}">{{ adaWidText }}</span>
+          </sc-if>
+          <sc-if value="{{ tooWide }}" hint-placeholder-val="{{ false }}">
+              <span id="max-width-warn" role="alert" style="display: block; font-size: 14px; font-weight: 600; line-height: 1.45; color: #8a1c14; background: #fdecea; border-left: 4px solid #b3261e; border-radius: 4px; padding: 8px 10px">The bridge width can be up to 16' (192"). Change the width to continue.</span>
+          </sc-if>
+        </div>
+
+        <div>
+          <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50; margin-bottom: 6px">Optimize</div>
+          <div role="group" aria-label="Optimize" style="display: flex; gap: 6px">
+            <button type="button" aria-pressed="{{ gapOn }}" onClick="{{ pickGap }}" style="{{ gapStyle }}">Fewest cuts<br><span style="font-size: 12px; font-weight: 400">Same size boards with same gap</span></button>
+            <button type="button" aria-pressed="{{ boardOn }}" onClick="{{ pickBoard }}" style="{{ boardStyle }}">I’ll choose the board width<br><span style="font-size: 12px; font-weight: 400">See its cuts and gap</span></button>
+          </div>
+        </div>
+
+        <sc-if value="{{ isBoard }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50; margin-bottom: 6px">Board size</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{ recRows }}" as="s" hint-placeholder-count="3">
+              <button type="button" aria-pressed="{{ s.pressed }}" onClick="{{ s.pick }}" style="{{ s.pillStyle }}">{{ s.name }}</button>
+            </sc-for>
+          </div>
+          <div style="font-size: 13px; color: #55606a; margin: 10px 0 4px">{{ notRecLabel }}</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{ notRecRows }}" as="s" hint-placeholder-count="3">
+              <button type="button" aria-pressed="{{ s.pressed }}" onClick="{{ s.pick }}" style="{{ s.pillStyle }}">{{ s.name }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        </sc-if>
+
+        <div>
+          <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50; margin-bottom: 6px">Limit board length in calculation</div>
+          <div role="group" aria-label="Limit board length in calculation" style="display: flex; flex-wrap: wrap; gap: 6px">
+            <sc-for list="{{ stockRows }}" as="k" hint-placeholder-count="5">
+              <button type="button" class="len-btn" aria-pressed="{{ k.pressed }}" onClick="{{ k.toggle }}" style="{{ k.style }}">{{ k.label }}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ noLen }}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #8a1c14; background: #fdecea; border-left: 4px solid #b3261e; border-radius: 4px; padding: 8px 10px">Select at least one board length.</div>
+          </sc-if>
+          <sc-if value="{{ has14 }}" hint-placeholder-val="{{ false }}">
+            <div role="note" style="margin-top: 8px; font-size: 13px; color: #6b3a10; background: #fbeee2; border-radius: 6px; padding: 8px 10px">14' boards are less common. Check that your store stocks them before you plan around this length.</div>
+          </sc-if>
+          <sc-if value="{{ isMill }}" hint-placeholder-val="{{ false }}">
+            <label style="display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; cursor: pointer">
+              <input type="checkbox" checked="{{ custom }}" onChange="{{ toggleCustom }}" style="width: 20px; height: 20px; margin: 2px 0 0; flex: none">
+              <span><span style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">My sawmill is cutting boards to the bridge width</span><br><span style="font-size: 13px; color: #55606a">Many small sawmills cut to order. Confirm with your sawmill.</span></span>
+            </label>
+          </sc-if>
+        </div>
+
+        <label style="display: flex; gap: 10px; align-items: flex-start; min-height: 52px; cursor: pointer">
+          <input type="checkbox" checked="{{ wet }}" onChange="{{ toggleWet }}" style="width: 20px; height: 20px; margin: 2px 0 0; flex: none">
+          <span><span style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Account for wet wood shrinkage</span><br><span style="font-size: 13px; color: #55606a">Wet pressure-treated or green sawmill boards shrink about 1/8" to 1/4" as they dry, so gaps are set tighter at install. <span style="{{ adaNoteStyle }}">Turned on automatically for ADA bridges.</span></span></span>
+        </label>
+        <aside aria-label="Disclaimer" style="font-size: 13px; line-height: 1.5; color: #55606a; background: #F6F7F5; border: 1px solid #dee1e4; border-radius: 6px; padding: 10px 12px">
+          <strong style="color: #2b3238">Planning aid only.</strong> This calculator estimates deck board counts, cuts and spacing for pedestrian and bicycle trail bridges. It is not intended for equestrian, motorized or other vehicle use, or any use beyond the trail uses listed above. It is not a structural design and does not check stringers, loads, fasteners or site conditions. Have a qualified professional review any bridge design, and follow the codes, accessibility standards and land manager rules that apply to your trail.
+        </aside>
+        <div style="display: flex; gap: 10px">
+          <button type="button" class="btn-calc" onClick="{{ calculate }}" style="flex: 2; min-height: 56px; border: 2px solid #2f5d3a; border-radius: 6px; background: #2f5d3a; color: #fff; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer">Calculate</button>
+          <button type="button" class="btn-reset" onClick="{{ reset }}" style="flex: 1; min-height: 56px; border: 2px solid #2b3238; border-radius: 6px; background: #fff; color: #2b3238; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Reset</button>
+        </div>
+      </section>
+
+      <sc-if value="{{ lumberHelp }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeLumberBackdrop }}" style="position: fixed; inset: 0; background: rgba(31,42,56,0.55); z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 60px 20px">
+<div role="dialog" aria-label="Lumber source" style="position: relative; width: 100%; max-width: 640px; max-height: calc(100vh - 120px); overflow: auto; background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 24px 28px; font-size: 15px; line-height: 1.55; color: #2b3238">
+<button type="button" onClick="{{ closeLumberHelp }}" aria-label="Close" title="Close" style="position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 6px; border: 2px solid #1f2a38; background: #1f2a38; color: #fff; font-size: 20px; line-height: 1; cursor: pointer">&times;</button>
+<div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 26px; font-weight: 700; color: #2C3E50; margin: 0 0 16px">Lumber source</div>
+<div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 20px; font-weight: 700; color: #2C3E50; margin: 0 0 8px">Store-bought (Nominal sizes)</div>
+<p style="margin: 0 0 10px"><strong style="color: #2C3E50">Buying from a home improvement store, building supplier, or lumberyard?</strong> If so, you're most likely buying pressure-treated lumber that has been dried and planed smooth on all four sides, known as S4S (surfaced four sides). It's sold by its nominal size, the rounded name of the board, like 2x6. Drying and planing take some wood off, so the actual board is smaller. A 2x6 measures 1-1/2" x 5-1/2".</p>
+<p style="margin: 0 0 10px"><strong style="color: #2C3E50">Note:</strong> Some lumberyards also sell rough-sawn or full-dimension boards, where a 2x6 really measures 2" x 6". If you're buying from a lumberyard, ask about board dimensions before sizing your decking. For full-dimension boards, choose Sawmill (Full-sawn sizes).</p>
+<p style="margin: 0 0 10px"><strong style="color: #2C3E50">Note:</strong> Buy pressure-treated boards rated Ground Contact (UC4A). Check the tag on the board end. Trail bridges collect leaf litter, stay damp and sit low at the ends, which treated-wood standards rate the same as ground contact. Above Ground (UC3B) boards are not enough here.</p>
+<div style="border-top: 1px solid #dee1e4; margin: 18px 0 16px"></div>
+<div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 20px; font-weight: 700; color: #2C3E50; margin: 0 0 8px">Sawmill (Full-sawn sizes)</div>
+<p style="margin: 0 0 10px"><strong style="color: #2C3E50">Buying from a sawmill?</strong> If so, you're most likely buying full-sawn lumber. Full-sawn boards are cut to their full named size and aren't planed down, so a 2x6 really measures about 2" x 6" and a 3x10 about 3" x 10". The extra thickness makes the deck stiffer and gives the boards more wood to wear through over time.</p>
+<p style="margin: 0 0 10px"><strong style="color: #2C3E50">Note:</strong> Some lumberyards also carry rough-sawn or full-dimension boards. If that's what you're buying, Sawmill (Full-sawn sizes) is the right setting. Ask the lumberyard for the actual dimensions before sizing your decking.</p>
+<p style="margin: 0"><strong style="color: #2C3E50">Note:</strong> Sawmill boards are often green (not yet dried) and can vary slightly in size from board to board. Ask your sawmill about actual dimensions and moisture before sizing your decking. If the wood is green, check "Account for wet wood shrinkage." Most sawmills don't pressure treat, so ask which local species hold up best outdoors.</p>
+</div></div>
+</sc-if>
+      <!-- RESULTS -->
+      <section id="results" aria-label="Results" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <button type="button" class="only-narrow" onClick="{{ backToInputs }}" style="align-self: flex-start; background: none; border: 0; padding: 4px 0; font: inherit; color: #2f5d3a; text-decoration: underline; cursor: pointer">Change inputs</button>
+        <sc-if value="{{ needUse }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="border: 1.5px dashed #b9c4cd; border-radius: 16px; padding: 48px 24px; text-align: center; color: #55606a; background: #fff">Fill in the bridge details and press Calculate to see the boards, cuts, gap and deck plan.</div>
+        </sc-if>
+        <sc-if value="{{ hasUse }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 20px">
+
+        <!-- NOTES -->
+        <section aria-label="Notes" role="status" style="background: #fff; border: 1px solid #dee1e4; border-left: 6px solid #2f5d3a; border-radius: 6px; padding: 12px 16px; color: #2b3238; font-size: 15px; line-height: 1.5">
+          <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50; margin-bottom: 4px">Notes</div>
+          <ul style="margin: 0; padding-left: 20px">
+            <sc-for list="{{ rs.notes }}" as="n" hint-placeholder-count="3"><li style="padding: 3px 0"><span style="{{ n.ks }}">{{ n.k }}</span> {{ n.t }}</li></sc-for>
+            <sc-if value="{{ rs.hasSwap }}" hint-placeholder-val="{{ false }}">
+              <li style="padding: 3px 0"><span style="font-weight: 700; color: #2C3E50">{{ rs.swap.k }}</span> {{ rs.swap.t }} <button type="button" onClick="{{ rs.swap.go }}" style="background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: #2f5d3a; text-decoration: underline; cursor: pointer">{{ rs.swap.link }}</button></li>
+            </sc-if>
+          </ul>
+          <sc-if value="{{ rs.hasWarns }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px">
+              <sc-for list="{{ rs.warns }}" as="w" hint-placeholder-count="1"><div style="background: #fbeee2; border: 1px solid #b5651d; color: #6b3a10; border-radius: 16px; padding: 12px 16px">{{ w.t }}</div></sc-for>
+            </div>
+          </sc-if>
+        </section>
+
+        <!-- CAD DRAWING -->
+        <figure style="margin: 0; background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 16px">
+          <div style="text-align: center; margin: 4px 0 16px; padding-bottom: 14px; border-bottom: 1px solid #dee1e4">
+            <sc-if value="{{ hasProj }}" hint-placeholder-val="{{ false }}"><div style="font-size: 24px; font-weight: 700; color: #55606a; margin-bottom: 4px">{{ projTitle }}</div></sc-if>
+            <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 32px; font-weight: 700; line-height: 1.2; color: #2C3E50">Trail Bridge Deck Plan</div>
+            <div style="font-size: 20px; font-weight: 700; color: #2b3238; margin-top: 4px">{{ planDims }}</div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px">
+            <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Trail Bridge Deck Plan - Top View</div>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <div style="font-size: 13px; color: #55606a">Plan view · Units: inches · Not to scale</div>
+            </div>
+          </div>
+          <sc-if value="{{ zp.open }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ closeZoom }}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 1000; background: rgba(31, 42, 56, 0.55)"></div>
+          </sc-if>
+          <div style="{{ zp.wrap }}">
+          <sc-if value="{{ zp.closed }}" hint-placeholder-val="{{ true }}">
+            <div style="position: relative; height: 48px"><button type="button" onClick="{{ toggleRot }}" aria-pressed="{{ rotOn }}" title="{{ rotTitle }}" aria-label="{{ rotTitle }}" class="tt-expand" style="position: absolute; top: 6px; right: 52px; z-index: 2; width: 36px; height: 36px; display: inline-flex; box-shadow: 2px 2px 0 #2b3238; align-items: center; justify-content: center; border: 1.5px solid #2b3238; border-radius: 6px; cursor: pointer; padding: 0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ rotIconStyle }}"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"></path><path d="M3 3v5h5"></path></svg></button><button type="button" onClick="{{ zp.openZoom }}" aria-label="Expand the drawing to zoom and scroll" title="Expand to zoom" class="tt-expand" style="position: absolute; top: 6px; right: 8px; z-index: 2; width: 36px; height: 36px; display: inline-flex; box-shadow: 2px 2px 0 #2b3238; align-items: center; justify-content: center; border: 1.5px solid #2b3238; border-radius: 6px; cursor: pointer; padding: 0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></div>
+          </sc-if>
+          <sc-if value="{{ zp.open }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px">
+              <div style="margin-right: auto"><div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Trail Bridge Deck Plan - Top View</div><div style="font-size: 13px; color: #55606a">Scroll the mouse wheel or pinch to zoom. Drag to move around.</div></div>
+              <button type="button" onClick="{{ zoomOut }}" aria-label="Zoom out" class="tt-zbtn" style="{{ zoomBtn }}">&minus;</button>
+              <div style="min-width: 52px; text-align: center; font-size: 14px; font-weight: 600; color: #2b3238">{{ zoomPct }}</div>
+              <button type="button" onClick="{{ zoomIn }}" aria-label="Zoom in" class="tt-zbtn" style="{{ zoomBtn }}">+</button>
+              <button type="button" onClick="{{ zoomFit }}" class="tt-zbtn-solid" style="{{ zoomBtnWide }}">Fit</button>
+              <button type="button" onClick="{{ closeZoom }}" aria-label="Close the expanded drawing" class="tt-zbtn-solid" style="{{ zoomBtnWide }}">Close &times;</button>
+            </div>
+          </sc-if>
+          <div ref="{{ zp.ref }}" style="{{ zp.scroll }}" onClick="{{ zp.inlineClick }}" onPointerDown="{{ zPointerDown }}" onPointerMove="{{ zPointerMove }}" onPointerUp="{{ zPointerUp }}" onPointerCancel="{{ zPointerUp }}">
+          <div style="position: relative; container-type: inline-size; {{ zp.inner }}">
+          <svg viewBox="{{ d.vb }}" role="img" aria-label="Plan view of the bridge deck with dimensions" style="width: 100%; height: auto; display: block; background: #fbfaf6">
+            <sc-for list="{{ d.boards }}" as="b" hint-placeholder-count="20">
+              <rect x="{{ b.rx }}" y="{{ b.ry }}" width="{{ b.rw }}" height="{{ b.rh }}" fill="{{ b.fill }}" stroke="#1f2420" stroke-width="1" vector-effect="non-scaling-stroke"></rect>
+            </sc-for>
+            <sc-for list="{{ d.sdash }}" as="l" hint-placeholder-count="6">
+              <line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" stroke="#55606a" stroke-width="1" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"></line>
+            </sc-for>
+            <sc-for list="{{ d.lines }}" as="l" hint-placeholder-count="20">
+              <line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" stroke="#1f2420" stroke-width="{{ l.pw }}" vector-effect="non-scaling-stroke"></line>
+            </sc-for>
+            <sc-for list="{{ d.heads }}" as="h" hint-placeholder-count="3">
+              <path d="{{ h.d }}" fill="#1f2420"></path>
+            </sc-for>
+          </svg>
+            <sc-for list="{{ d.labels }}" as="lb" hint-placeholder-count="4">
+              <span style="{{ lb.style }}">{{ lb.text }}</span>
+            </sc-for>
+          </div>
+          </div>
+          </div>
+          <!-- SIDE VIEW -->
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 16px 0 8px">
+            <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Trail Bridge Deck Plan - Side View</div>
+          </div>
+          <sc-if value="{{ zs.open }}" hint-placeholder-val="{{ false }}">
+            <div onClick="{{ closeZoom }}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 1000; background: rgba(31, 42, 56, 0.55)"></div>
+          </sc-if>
+          <div style="{{ zs.wrap }}">
+          <sc-if value="{{ zs.closed }}" hint-placeholder-val="{{ true }}">
+            <div style="position: relative; height: 48px"><button type="button" onClick="{{ zs.openZoom }}" aria-label="Expand the side view to zoom and scroll" title="Expand to zoom" class="tt-expand" style="position: absolute; top: 6px; right: 8px; z-index: 2; width: 36px; height: 36px; display: inline-flex; box-shadow: 2px 2px 0 #2b3238; align-items: center; justify-content: center; border: 1.5px solid #2b3238; border-radius: 6px; cursor: pointer; padding: 0"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></div>
+          </sc-if>
+          <sc-if value="{{ zs.open }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px">
+              <div style="margin-right: auto"><div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Trail Bridge Deck Plan - Side View</div><div style="font-size: 13px; color: #55606a">Scroll the mouse wheel or pinch to zoom. Drag to move around.</div></div>
+              <button type="button" onClick="{{ zoomOut }}" aria-label="Zoom out" class="tt-zbtn" style="{{ zoomBtn }}">&minus;</button>
+              <div style="min-width: 52px; text-align: center; font-size: 14px; font-weight: 600; color: #2b3238">{{ zoomPct }}</div>
+              <button type="button" onClick="{{ zoomIn }}" aria-label="Zoom in" class="tt-zbtn" style="{{ zoomBtn }}">+</button>
+              <button type="button" onClick="{{ zoomFit }}" class="tt-zbtn-solid" style="{{ zoomBtnWide }}">Fit</button>
+              <button type="button" onClick="{{ closeZoom }}" aria-label="Close the expanded drawing" class="tt-zbtn-solid" style="{{ zoomBtnWide }}">Close &times;</button>
+            </div>
+          </sc-if>
+          <div ref="{{ zs.ref }}" style="{{ zs.scroll }}" onClick="{{ zs.inlineClick }}" onPointerDown="{{ zPointerDown }}" onPointerMove="{{ zPointerMove }}" onPointerUp="{{ zPointerUp }}" onPointerCancel="{{ zPointerUp }}">
+          <div style="position: relative; container-type: inline-size; {{ zs.inner }}">
+          <svg viewBox="{{ sv.vb }}" role="img" aria-label="Side view of the bridge deck with dimensions" style="width: 100%; height: auto; display: block; background: #fbfaf6">
+            <sc-for list="{{ sv.boards }}" as="b" hint-placeholder-count="6">
+              <rect x="{{ b.x }}" y="0" width="{{ b.w }}" height="{{ sv.T }}" fill="{{ b.fill }}" stroke="#1f2420" stroke-width="1" vector-effect="non-scaling-stroke"></rect>
+            </sc-for>
+            <rect x="0" y="{{ sv.T }}" width="{{ sv.Ld }}" height="{{ sv.SD }}" fill="#f2eadb"></rect>
+            <sc-for list="{{ sv.dashes }}" as="l" hint-placeholder-count="4">
+              <line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" stroke="#55606a" stroke-width="1" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"></line>
+            </sc-for>
+            <sc-for list="{{ sv.lines }}" as="l" hint-placeholder-count="20">
+              <line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" stroke="#1f2420" stroke-width="{{ l.pw }}" vector-effect="non-scaling-stroke"></line>
+            </sc-for>
+            <sc-for list="{{ sv.heads }}" as="h" hint-placeholder-count="3">
+              <path d="{{ h.d }}" fill="#1f2420"></path>
+            </sc-for>
+          </svg>
+            <sc-for list="{{ sv.labels }}" as="lb" hint-placeholder-count="4">
+              <span style="{{ lb.style }}">{{ lb.text }}</span>
+            </sc-for>
+          </div>
+          </div>
+          </div>
+          <div style="margin-top: 10px; font-size: 14px; line-height: 1.5; color: #2b3238">
+            <div style="font-weight: 700; color: #2C3E50">Boards:</div>
+            <sc-for list="{{ rs.deckRows }}" as="dr" hint-placeholder-count="2"><div style="font-weight: 600">{{ dr.t }}</div></sc-for>
+            <sc-if value="{{ rs.hasGapNote }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 8px"><div style="font-weight: 700; color: #2C3E50">Gap:</div><div>{{ rs.gapNote }}</div></div></sc-if>
+          </div>
+          <label style="display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 10px 12px; background: #F6F7F5; border: 1.5px solid #2b3238; border-radius: 6px; cursor: pointer">
+            <input type="checkbox" checked="{{ showStr }}" onChange="{{ toggleStr }}" style="width: 20px; height: 20px; margin: 2px 0 0; flex: none">
+            <span style="font-size: 13px; line-height: 1.5; color: #2b3238"><span style="font-weight: 700; color: #2C3E50">Show stringers (dashed lines)</span><br>The dashed lines show stringers for illustration only. Have a qualified person work out how many stringers you need, how big they must be and how far apart to set them so the bridge can safely carry its intended load.</span>
+          </label>
+        </figure>
+
+        <!-- RESULTS SECTION: specifications, purchase list and cuts, install steps -->
+        <section aria-label="Specifications, purchase list and install instructions" class="tt-rs" style="background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 20px">
+          <h2 class="tt-rs-h2"><span class="tt-rs-tag">1</span>Trail Bridge Deck Specifications</h2>
+          <dl class="tt-rs-dl">
+            <sc-for list="{{ rs.specs }}" as="s" hint-placeholder-count="7">
+              <div class="tt-rs-row"><dt>{{ s.k }}</dt><dd><sc-for list="{{ s.v }}" as="l" hint-placeholder-count="1"><div>{{ l.t }}</div></sc-for></dd></div>
+            </sc-for>
+          </dl>
+          <hr class="tt-rs-hr">
+          <h2 class="tt-rs-h2"><span class="tt-rs-tag">2</span>Purchase list and cut instructions</h2>
+          <sc-if value="{{ rs.hasBuy }}" hint-placeholder-val="{{ true }}">
+          <div>
+          <h3 class="tt-rs-h3">Buy</h3>
+          <div style="overflow-x: auto">
+          <table class="tt-rs-table"><thead><tr><th style="width: 56px">Qty</th><th>Board</th><th>Actual size</th><th>Treatment</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ rs.buy }}" as="b" hint-placeholder-count="1">
+                <tr><td class="tt-rs-num">{{ b.qty }}</td><td style="font-weight: 600">{{ b.board }}</td><td>{{ b.actual }}</td><td>{{ b.treat }}</td></tr>
+              </sc-for>
+            </tbody>
+          </table>
+          </div>
+          <h3 class="tt-rs-h3">Cuts</h3>
+          <sc-if value="{{ rs.customNote }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0 0 8px; font-size: 15px">{{ rs.customNote }}</p>
+          </sc-if>
+          <div style="display: flex; flex-wrap: wrap; gap: 0 28px">
+          <sc-for list="{{ rs.cuts }}" as="c" hint-placeholder-count="2">
+            <div class="tt-rs-cut">
+              <div style="font-size: 15px; font-weight: 600">{{ c.title }}</div>
+              <div style="font-size: 13px; color: #55606a; margin: 2px 0 8px">{{ c.sub }}</div>
+              <div style="position: relative; container-type: inline-size; width: {{ c.boxW }}; max-width: 100%">
+              <svg viewBox="{{ c.vb }}" width="100%" role="img" aria-label="{{ c.title }}" style="display: block">
+                <defs><pattern id="tt-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"></rect><line x1="0" y1="0" x2="0" y2="8" stroke="#d6d1c4" stroke-width="3"></line></pattern></defs>
+                <sc-for list="{{ c.rects }}" as="q" hint-placeholder-count="4"><rect x="{{ q.x }}" y="{{ q.y }}" width="{{ q.w }}" height="{{ q.h }}" fill="{{ q.f }}"></rect></sc-for>
+                <sc-for list="{{ c.lines }}" as="l" hint-placeholder-count="8"><line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}" stroke="{{ l.c }}" stroke-width="{{ l.sw }}" stroke-dasharray="{{ l.dash }}"></line></sc-for>
+                <rect x="{{ c.frame.x }}" y="{{ c.frame.y }}" width="{{ c.frame.w }}" height="{{ c.frame.h }}" fill="none" stroke="#2b3238" stroke-width="1.5"></rect>
+              </svg>
+              <sc-for list="{{ c.texts }}" as="t" hint-placeholder-count="6"><span aria-hidden="true" style="{{ t.style }}">{{ t.t }}</span></sc-for>
+              </div>
+            </div>
+          </sc-for>
+          </div>
+          <div class="tt-rs-tot">
+            <sc-for list="{{ rs.totals }}" as="t" hint-placeholder-count="3"><div>{{ t.k }}<b>{{ t.v }}</b></div></sc-for>
+          </div>
+          </div>
+          </sc-if>
+          <hr class="tt-rs-hr">
+          <h2 class="tt-rs-h2"><span class="tt-rs-tag">3</span>Install instructions</h2>
+          <ol class="tt-rs-ol">
+            <sc-for list="{{ rs.steps }}" as="st" hint-placeholder-count="8"><li>{{ st.t }}</li></sc-for>
+          </ol>
+        </section>
+
+        <!-- EMAIL THIS PLAN: optional project name + email; opt-in list signup stays unchecked -->
+        <sc-if value="{{ emailOn }}">
+        <section aria-label="Email this plan" style="background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 20px">
+          <h2 class="tt-rs-h2">Email this plan</h2>
+          <p style="margin: 0 0 16px; font-size: 15px; color: #2b3238">Get a PDF of the plan with the top and side views, specifications, purchase list, cuts and install steps. Separate image files of both views come with it, in color and in black and white. Use it for grant proposals, fundraising and work days.</p>
+          <div style="display: flex; flex-direction: column; gap: 14px; max-width: 520px">
+            <label style="display: block"><span style="display: block; font-weight: 700; color: #2C3E50; margin: 0 0 6px">Project name <span style="font-weight: 600; font-size: 13px; color: #55606a">(optional)</span></span><input type="text" value="{{ projName }}" onInput="{{ setProjName }}" placeholder="Backyard Trails" maxlength="80" autocomplete="off" style="width: 100%; min-height: 52px; padding: 0 12px; border: 1px solid #2b3238; border-radius: 6px; box-sizing: border-box; font: inherit; font-size: 16px; background: #fff"></label>
+            <label style="display: block"><span style="display: block; font-weight: 700; color: #2C3E50; margin: 0 0 6px">Email address</span><input type="email" value="{{ email }}" onInput="{{ setEmail }}" placeholder="name@example.com" autocomplete="email" inputmode="email" style="{{ emailStyle }}"></label>
+          </div>
+          <sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #8a1c14; background: #fdecea; border-left: 4px solid #b3261e; border-radius: 4px; padding: 8px 10px">Enter a valid email address to get the PDF.</div>
+          </sc-if>
+          <label style="display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; cursor: pointer">
+            <input type="checkbox" checked="{{ optIn }}" onChange="{{ toggleOptIn }}" style="margin-top: 2px">
+            <span style="font-size: 14px; line-height: 1.5; color: #2b3238">Add me to the email list. It includes updates to trail tools. <span style="color: #55606a">Unsubscribe anytime.</span></span>
+          </label>
+          <label style="{{ agreeStyle }}">
+            <input type="checkbox" checked="{{ agree }}" onChange="{{ toggleAgree }}" aria-required="true" style="margin-top: 2px">
+            <span style="font-size: 14px; line-height: 1.5; color: #2b3238">I understand this plan is a planning aid only. It is not a structural design. Stringers are not included in this plan. A qualified person must work out the stringers for the bridge's intended use and review the bridge design before it is built. <span style="{{ agreeReqStyle }}">(required)</span></span>
+          </label>
+          <sc-if value="{{ agreeErr }}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #8a1c14; background: #fdecea; border-left: 4px solid #b3261e; border-radius: 4px; padding: 8px 10px">Check the box above to get the PDF.</div>
+          </sc-if>
+          <p style="margin: 14px 0 0; font-size: 14px; color: #2b3238">The PDF and images are based on the selections above.</p>
+          <button type="button" class="btn-calc" onClick="{{ sendPdf }}" style="margin-top: 16px; width: 100%; max-width: 320px; min-height: 52px; border: 2px solid #2f5d3a; border-radius: 6px; background: #2f5d3a; color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Email me the PDF</button>
+          <sc-if value="{{ sentMsg }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="margin-top: 12px; font-size: 14px; font-weight: 600; line-height: 1.45; color: #1f3f27; background: #eef3e8; border-left: 4px solid #2f5d3a; border-radius: 4px; padding: 8px 10px">{{ sentText }}</div>
+          </sc-if>
+        </section>
+        </sc-if>
+
+        <!-- COMPARE -->
+        <div style="background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 16px">
+          <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50; margin-bottom: 8px">Compare board sizes for this bridge</div>
+          <div style="overflow-x: auto">
+            <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px">
+              <thead><tr style="text-align: left; color: #55606a; border-bottom: 1px solid #dee1e4"><th style="padding: 8px">Size</th><th style="padding: 8px">Actual</th><th style="padding: 8px">Boards</th><th style="padding: 8px">Cuts</th><th style="padding: 8px">Gap</th><th style="padding: 8px">Fits range</th><th style="padding: 8px">Notes</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ recRows }}" as="s" hint-placeholder-count="3">
+                  <tr style="{{ s.rowStyle }}">
+                    <td style="padding: 8px; font-weight: 600"><button type="button" onClick="{{ s.pick }}" style="background: none; border: 0; padding: 0; font: inherit; color: #2f5d3a; text-decoration: underline; cursor: pointer; min-height: 32px">{{ s.name }}</button> <span style="display: block; font-size: 12px; color: #2f5d3a; white-space: nowrap">{{ s.badge }}</span></td>
+                    <td style="padding: 8px">{{ s.actual }}</td>
+                    <td style="padding: 8px">{{ s.count }}</td>
+                    <td style="padding: 8px">{{ s.cuts }}</td>
+                    <td style="padding: 8px">{{ s.gapFrac }}</td>
+                    <td style="padding: 8px">{{ s.fitLabel }}</td>
+                    <td style="padding: 8px; color: #55606a">{{ s.note }}</td>
+                  </tr>
+                </sc-for>
+                <tr><td colspan="7" style="padding: 16px 8px 6px; font-weight: 700; color: #55606a; border-bottom: 1px solid #dee1e4">Not recommended for cross-decking</td></tr>
+                <sc-for list="{{ notRecRows }}" as="s" hint-placeholder-count="3">
+                  <tr style="{{ s.rowStyle }}">
+                    <td style="padding: 8px; font-weight: 600"><button type="button" onClick="{{ s.pick }}" style="background: none; border: 0; padding: 0; font: inherit; color: #2f5d3a; text-decoration: underline; cursor: pointer; min-height: 32px">{{ s.name }}</button> <span style="display: block; font-size: 12px; color: #2f5d3a; white-space: nowrap">{{ s.badge }}</span></td>
+                    <td style="padding: 8px">{{ s.actual }}</td>
+                    <td style="padding: 8px">{{ s.count }}</td>
+                    <td style="padding: 8px">{{ s.cuts }}</td>
+                    <td style="padding: 8px">{{ s.gapFrac }}</td>
+                    <td style="padding: 8px">{{ s.fitLabel }}</td>
+                    <td style="padding: 8px; color: #55606a">{{ s.note }}</td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        </div>
+        </sc-if>
+      </section>
+    </div>
+  </main>
+  <footer aria-label="References and release notes" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 48px; box-sizing: border-box">
+    <hr style="border: none; border-top: 1.5px solid #2b3238; margin: 0 0 28px">
+    <div style="display: flex; flex-wrap: wrap; gap: 40px 96px; font-size: 15px; line-height: 1.5; color: #2b3238">
+      <div style="flex: 2 1 420px; min-width: 0">
+        <h2 style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 22px; font-weight: 700; color: #2C3E50; margin: 0 0 12px">References</h2>
+        <div style="font-weight: 700; color: #2C3E50; margin: 0 0 4px">Accessibility standards</div>
+        <ul style="margin: 0 0 14px; padding-left: 20px">
+          <li><a href="https://www.ada.gov/law-and-regs/design-standards/2010-stds/" target="_blank" rel="noopener" style="color: #2f5d3a">2010 ADA Standards for Accessible Design</a></li>
+          <li><a href="https://www.access-board.gov/aba/" target="_blank" rel="noopener" style="color: #2f5d3a">ABA Accessibility Standards</a></li>
+          <li><a href="https://www.fs.usda.gov/sites/default/files/FSTAG-Pocket-Guide.pdf" target="_blank" rel="noopener" style="color: #2f5d3a">USFS FSTAG Pocket Guide (PDF)</a></li>
+        </ul>
+        <div style="font-weight: 700; color: #2C3E50; margin: 0 0 4px">USFS trail and bridge manuals</div>
+        <ul style="margin: 0 0 14px; padding-left: 20px">
+          <li><a href="https://www.fs.usda.gov/managing-land/trails/trail-management-tools/trailplans" target="_blank" rel="noopener" style="color: #2f5d3a">USFS Standard Trail Plans and Specifications</a></li>
+          <li><a href="https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232806/pdf07232806dpi300.pdf" target="_blank" rel="noopener" style="color: #2f5d3a">USFS Trail Construction and Maintenance Notebook (PDF)</a></li>
+          <li><a href="https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm07232816/page01.htm" target="_blank" rel="noopener" style="color: #2f5d3a">USFS Equestrian Design Guidebook</a></li>
+        </ul>
+        <div style="font-weight: 700; color: #2C3E50; margin: 0 0 4px">Mountain bike references</div>
+        <ul style="margin: 0; padding-left: 20px">
+          <li><a href="https://vermonttgc.org/adaptive-mountain-biking-accessible-guidelines/" target="_blank" rel="noopener" style="color: #2f5d3a">Vermont Trails and Greenways Council: Adaptive Mountain Biking Accessible Guidelines</a></li>
+          <li><a href="https://kootenayadaptive.wordpress.com/wp-content/uploads/2025/01/f7472-kasa-adaptive-standard_final-edit2.pdf" target="_blank" rel="noopener" style="color: #2f5d3a">Kootenay Adaptive Sport Association (KASA): Adaptive Trail Standards (PDF)</a></li>
+          <li><a href="https://www.imba.com/resource/trail-solutions" target="_blank" rel="noopener" style="color: #2f5d3a">IMBA Trail Solutions</a></li>
+        </ul>
+      </div>
+      <div style="flex: 1 1 260px; min-width: 0">
+        <h2 style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 22px; font-weight: 700; color: #2C3E50; margin: 0 0 12px">Release notes</h2>
+      </div>
+    </div>
+    <p class="tt-credit">Designed and specified by Curtis Storm. Code written with AI assistance (Claude).</p>
+  </footer>
+</div>

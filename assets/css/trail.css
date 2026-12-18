@@ -249,9 +249,9 @@ main {
 
 /* ---------- Buttons and forms (for tools) ---------- */
 
-/* Brand buttons: always a 2px border; hover swaps the fill for an outline. */
-.button,
-button {
+/* Brand buttons and fields. These are classes, not element rules, so a tool's
+   own controls (toggles, icon buttons, checkboxes) keep their own styling. */
+.button {
   display: inline-block;
   font: inherit;
   font-weight: 600;
@@ -266,22 +266,19 @@ button {
   transition: background 0.2s, color 0.2s;
 }
 
-.button:hover,
-button:hover {
+.button:hover {
   background: transparent;
   color: var(--color-forest);
 }
 
-label {
+.field-label {
   display: block;
   font-weight: 700;
   color: var(--color-heading);
   margin-bottom: var(--space-1);
 }
 
-input,
-select,
-textarea {
+.field {
   font: inherit;
   font-size: 1rem;
   width: 100%;
