@@ -10,7 +10,7 @@ Designed and specified by Curtis Storm. Code written with AI assistance (Claude)
 
 | Tool | What it does | Status |
 | --- | --- | --- |
-| Trail Bridge Decking Calculator | Plans the deck boards for a pedestrian or bike trail bridge: board size, gap, buy list, cuts, and a dimensioned plan | In progress |
+| [Trail Bridge Decking Calculator](tools/trail-bridge-decking/) | Plans the deck boards for a pedestrian or bike trail bridge: board size, gap, buy list, cuts, and a dimensioned plan | Testing |
 
 Each tool has its own folder under [`tools/`](tools/) with a README.
 

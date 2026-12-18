@@ -30,6 +30,7 @@ tools/trail-bridge-decking/
   app.js           The tool's JavaScript
   style.css        Styles for this tool only (optional)
   data/            The tool's data files (optional)
+  vendor/          Pinned copies of libraries, with their licenses (optional)
   screenshot.png   Used by the README
   README.md        See section 4
 ```
@@ -71,7 +72,8 @@ End every tool README, and the tool page's footer, with this credit line:
   rather than new colors or fonts. If the set needs a new color, add it to
   `trail.css` in its own PR.
 - Use the shared pieces: `.site-header`, `.container`, `.panel`, `.card`,
-  `.tag`, `.button`.
+  `.tag`, `.button`, `.field`, `.field-label`. These are classes, not element
+  rules, so a tool's own buttons and inputs keep their own styling.
 - Pages must work inside an iframe on another site (for example a WordPress page). `trail.js` hides the
   header and footer when embedded. Test with `?embed=1` on the URL.
 - Pages must work on a phone.
@@ -80,8 +82,8 @@ End every tool README, and the tool page's footer, with this credit line:
 
 - Plain HTML, CSS, and JavaScript. No build step, so Firebase Hosting can serve the
   files as they are.
-- A library is fine when it clearly earns its place. Load it from a CDN with a
-  pinned version, and say why in the PR.
+- A library is fine when it clearly earns its place. Copy a pinned version into
+  the tool's `vendor/` folder with its license file, and say why in the PR.
 - If a tool ever truly needs Node and a build step, discuss it in an issue first.
 - Use relative links (`../../assets/...`) so pages work both locally and on the live site.
 - No API keys or secrets in the repo. Everything here is public.
@@ -116,6 +118,4 @@ Then open http://localhost:8000 in a browser.
 
 - Start with a short summary in the present tense, for example
   `Add decking calculator page` or `Fix gap rounding`.
-- AI agents add a co-author line naming the AI tool at the end of the message
-  (for example `Co-Authored-By: Claude <noreply@anthropic.com>`). That keeps the
-  AI's part of the work visible in the history.
+- Add a body when the reason for the change is not obvious from the summary.
