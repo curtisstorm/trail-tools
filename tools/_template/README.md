@@ -3,7 +3,7 @@
 > Copy this folder to `tools/<tool-name>/` to start a new tool, then replace every section below.
 > Keep the headings: every tool README has the same four parts.
 
-**Live tool:** https://curtisstorm.github.io/trail-tools/tools/_template/
+**Live tool:** https://trail-tools-6dcaa.web.app/tools/_template/
 
 ![Screenshot of the tool](screenshot.png)
 <!-- Save a screenshot as screenshot.png in this folder. About 1200 px wide is plenty. -->
@@ -24,7 +24,7 @@ and what you changed or decided yourself. Link the pull request(s) where it was 
 ## Embed it
 
 ```html
-<iframe src="https://curtisstorm.github.io/trail-tools/tools/_template/"
+<iframe src="https://trail-tools-6dcaa.web.app/tools/_template/"
         width="100%" height="600" style="border:0" loading="lazy"
         title="Tool template"></iframe>
 ```
@@ -34,3 +34,7 @@ and what you changed or decided yourself. Link the pull request(s) where it was 
 | File | Format | What it holds |
 | --- | --- | --- |
 | `data/example.geojson` | GeoJSON | Example trail segments with name, status, and length in miles |
+
+---
+
+Designed and specified by Curtis Storm. Code written with AI assistance (Claude).

@@ -6,13 +6,17 @@ point here, so keep every rule in this one file.
 
 ## 1. Every change goes through a branch and a pull request
 
-- Never commit straight to `main`. `main` is what GitHub Pages publishes.
+- Never commit straight to `main`. Merging into `main` publishes the live site.
 - Make a branch for each change, named for what it does, for example
   `add-trail-map` or `fix-planner-totals`. AI agents may use their own prefix,
   such as `claude/...`.
 - Open a pull request (PR) into `main`. Say what changed, why, and which AI
   tool helped. Add a screenshot when anything visible changed.
 - Keep a PR to one idea: one new tool, one fix, or one style change.
+- Every PR gets its own preview link, posted on the PR by the Firebase bot. Test the
+  newest preview link before merging. The live site does not change until the merge.
+- For a bigger version made of several PRs, merge the pieces into a `next` branch
+  first, test its preview, then merge `next` into `main` in one PR.
 - The repo owner reviews and merges. Agents do not merge their own PRs.
 
 ## 2. One folder per tool
@@ -54,9 +58,12 @@ Copy the template's `README.md` and fill in every part:
 
 1. **The problem**: what trail-work problem it solves, in plain language.
 2. **A screenshot**: `screenshot.png` in the tool folder.
-3. **The live link**: `https://curtisstorm.github.io/trail-tools/tools/<tool-name>/`
+3. **The live link**: `https://trail-tools-6dcaa.web.app/tools/<tool-name>/`
 4. **How it was built with AI**: which AI tools helped, what they did, what a
    person decided or changed, and links to the PRs.
+
+End every tool README, and the tool page's footer, with this credit line:
+"Designed and specified by Curtis Storm. Code written with AI assistance (Claude)."
 
 Also include the iframe snippet for embedding and a short table of the data files.
 
@@ -74,14 +81,16 @@ Also include the iframe snippet for embedding and a short table of the data file
 
 ## 6. Tech choices
 
-- Plain HTML, CSS, and JavaScript. No build step, so GitHub Pages can serve the
+- Plain HTML, CSS, and JavaScript. No build step, so Firebase Hosting can serve the
   files as they are.
 - A library is fine when it clearly earns its place (for example
   [Leaflet](https://leafletjs.com/) for maps). Load it from a CDN with a pinned
   version, and say why in the PR.
 - If a tool ever truly needs Node and a build step, discuss it in an issue first.
-- Use relative links (`../../assets/...`) so pages work both locally and on GitHub Pages.
+- Use relative links (`../../assets/...`) so pages work both locally and on the live site.
 - No API keys or secrets in the repo. Everything here is public.
+- Server code (Firebase functions, database rules) lives in the separate private
+  repository, not here. Pages talk to it only through its public web addresses.
 
 ## 7. Try a page on your computer
 
@@ -96,7 +105,18 @@ npx serve .
 
 Then open http://localhost:8000 in a browser.
 
-## 8. Commit messages
+## 8. Publishing
+
+- `firebase.json` holds the Firebase Hosting settings. Files named `*.md`, dot-files,
+  and `LICENSE` are not published.
+- `.github/workflows/firebase-hosting-pull-request.yml` builds the preview link for each PR.
+- `.github/workflows/firebase-hosting-merge.yml` publishes `main` to the live site.
+- The deploy key is the GitHub secret `FIREBASE_SERVICE_ACCOUNT_TRAIL_TOOLS`. Only the
+  repo owner manages it. Never print it, copy it, or move it into a file.
+- To undo a bad release, roll back to the previous version in the Firebase console
+  under Hosting, then fix the problem in a new PR.
+
+## 9. Commit messages
 
 - Start with a short summary in the present tense, for example
   `Add trail map tool` or `Fix total miles in planner`.
