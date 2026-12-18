@@ -2,25 +2,40 @@
   Trail Tools shared theme.
   Every page in this repo links this file so the tools look like one set.
   Change colors and fonts here, not inside a tool.
+  Fonts and colors follow the curtisstorm.com brand guide, with forest green
+  as the Trail Tools accent for buttons and selected states.
 */
 
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Sora:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap");
+
 :root {
-  /* Palette: forest, earth, and sky */
+  /* Brand colors */
+  --color-navy: #1f2a38;          /* header and footer */
+  --color-navy-divider: #313b48;
+  --color-heading: #2c3e50;       /* Midnight Blue: headings and labels */
+  --color-ink: #2b3238;           /* body text, card outlines and shadows */
+  --color-muted: #55606a;         /* secondary text */
+  --color-border: #dee1e4;
+  --color-off-white: #f6f7f5;
+  --color-surface: #ffffff;
+  --color-on-navy: #dfe5ea;
+  --color-on-navy-muted: #b9c4cd;
+
+  /* Trail Tools accent */
   --color-forest: #2f5d3a;
   --color-forest-dark: #1f3f27;
-  --color-moss: #6b8f47;
-  --color-earth: #8a5a2b;
-  --color-sand: #f4efe4;
-  --color-stone: #d9d2c3;
-  --color-sky: #3b7ea1;
-  --color-ink: #1f2420;
-  --color-muted: #5c645d;
-  --color-surface: #ffffff;
+  --color-forest-tint: #eef3e8;
+
+  /* Alerts */
+  --color-error: #b3261e;
+  --color-error-bg: #fdecea;
   --color-warning: #b5651d;
+  --color-warning-bg: #fbeee2;
 
   /* Type */
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --font-number: "Courier Prime", ui-monospace, Menlo, monospace;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Spacing and shape */
@@ -29,9 +44,13 @@
   --space-3: 1rem;
   --space-4: 1.5rem;
   --space-5: 2.5rem;
-  --radius: 10px;
-  --shadow: 0 1px 3px rgba(31, 36, 32, 0.12), 0 4px 14px rgba(31, 36, 32, 0.06);
-  --max-width: 1100px;
+  --radius-card: 16px;
+  --radius-small: 12px;
+  --radius: 6px;                  /* buttons and fields */
+  --card-border: 1.5px solid var(--color-ink);
+  --shadow: 4px 4px 0 var(--color-ink);
+  --field-height: 52px;
+  --max-width: 1200px;
 }
 
 *,
@@ -48,44 +67,47 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--color-ink);
-  background: var(--color-sand);
+  background: var(--color-off-white);
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: var(--font-heading);
+  font-weight: 700;
   line-height: 1.2;
-  color: var(--color-forest-dark);
+  color: var(--color-heading);
   margin: 0 0 var(--space-3);
 }
 
-h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
-h2 { font-size: 1.5rem; }
-h3 { font-size: 1.15rem; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.625rem, 3.5vw, 2.5rem); }
+h3 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+h4 { font-size: 1.25rem; }
 
 p { margin: 0 0 var(--space-3); }
 
 a {
-  color: var(--color-sky);
+  color: var(--color-forest);
 }
 
 a:hover,
 a:focus-visible {
-  color: var(--color-forest);
+  color: var(--color-forest-dark);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-sky);
+  outline: 3px solid var(--color-forest);
   outline-offset: 2px;
 }
 
 code {
   font-family: var(--font-mono);
   font-size: 0.9em;
-  background: var(--color-stone);
+  background: var(--color-border);
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
@@ -105,8 +127,9 @@ img {
 }
 
 .site-header {
-  background: var(--color-forest);
+  background: var(--color-navy);
   color: #fff;
+  border-bottom: 1px solid var(--color-navy-divider);
 }
 
 .site-header .container {
@@ -130,14 +153,14 @@ img {
 
 .brand {
   font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: bold;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .site-nav {
   display: flex;
   gap: var(--space-3);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
 main {
@@ -145,10 +168,14 @@ main {
 }
 
 .site-footer {
-  border-top: 1px solid var(--color-stone);
-  color: var(--color-muted);
-  font-size: 0.9rem;
+  background: var(--color-navy);
+  color: var(--color-on-navy-muted);
+  font-size: 0.875rem;
   padding: var(--space-4) 0;
+}
+
+.site-footer a {
+  color: var(--color-on-navy);
 }
 
 /* ---------- Hero ---------- */
@@ -158,16 +185,16 @@ main {
 }
 
 .hero .lede {
-  font-size: 1.15rem;
+  font-size: 1.125rem;
   color: var(--color-muted);
-  max-width: 60ch;
+  max-width: 680px;
 }
 
 /* ---------- Cards ---------- */
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: var(--space-4);
   padding: 0;
   margin: 0 0 var(--space-5);
@@ -178,10 +205,10 @@ main {
   display: flex;
   flex-direction: column;
   background: var(--color-surface);
-  border-radius: var(--radius);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow);
   padding: var(--space-4);
-  border-top: 5px solid var(--color-moss);
 }
 
 .card h3 {
@@ -196,36 +223,33 @@ main {
 .card .card-links {
   display: flex;
   gap: var(--space-3);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
+/* A real tool that is still being built: dashed outline, no shadow. */
 .card.is-planned {
-  border-top-color: var(--color-stone);
-  background: rgba(255, 255, 255, 0.6);
+  border-style: dashed;
+  box-shadow: none;
 }
 
 /* ---------- Tags ---------- */
 
 .tag {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  padding: 0.15em 0.6em;
+  padding: 0.15em 0.75em;
   border-radius: 999px;
-  background: var(--color-stone);
-  color: var(--color-ink);
+  background: var(--color-forest-tint);
+  color: var(--color-forest-dark);
   margin-bottom: var(--space-2);
   align-self: flex-start;
 }
 
-.tag.map { background: #d6e7f0; color: #1f4f68; }
-.tag.planner { background: #e7efd9; color: #3d5521; }
-.tag.tracker { background: #f1e2cf; color: #6a4220; }
-
 /* ---------- Buttons and forms (for tools) ---------- */
 
+/* Brand buttons: always a 2px border; hover swaps the fill for an outline. */
 .button,
 button {
   display: inline-block;
@@ -233,22 +257,25 @@ button {
   font-weight: 600;
   color: #fff;
   background: var(--color-forest);
-  border: 0;
+  border: 2px solid var(--color-forest);
   border-radius: var(--radius);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  min-height: 48px;
   cursor: pointer;
   text-decoration: none;
+  transition: background 0.2s, color 0.2s;
 }
 
 .button:hover,
 button:hover {
-  background: var(--color-forest-dark);
-  color: #fff;
+  background: transparent;
+  color: var(--color-forest);
 }
 
 label {
   display: block;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--color-heading);
   margin-bottom: var(--space-1);
 }
 
@@ -256,17 +283,21 @@ input,
 select,
 textarea {
   font: inherit;
+  font-size: 1rem;
   width: 100%;
-  padding: var(--space-2);
-  border: 1px solid var(--color-stone);
-  border-radius: 6px;
+  min-height: var(--field-height);
+  padding: var(--space-2) 0.75rem;
+  border: 1.5px solid var(--color-heading);
+  border-radius: var(--radius);
   background: var(--color-surface);
+  color: var(--color-ink);
   margin-bottom: var(--space-3);
 }
 
 .panel {
   background: var(--color-surface);
-  border-radius: var(--radius);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow);
   padding: var(--space-4);
   margin-bottom: var(--space-4);
