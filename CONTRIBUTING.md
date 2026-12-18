@@ -10,8 +10,8 @@ point here, so keep every rule in this one file.
 - Make a branch for each change, named for what it does, for example
   `fix-gap-rounding`. AI agents may use their own prefix,
   such as `claude/...`.
-- Open a pull request (PR) into `main`. Say what changed, why, and which AI
-  tool helped. Add a screenshot when anything visible changed.
+- Open a pull request (PR) into `main`. Say what changed and why. Add a
+  screenshot when anything visible changed.
 - Keep a PR to one idea: one new tool, one fix, or one style change.
 - Every PR gets its own preview link, posted on the PR by the Firebase bot. Test the
   newest preview link before merging. The live site does not change until the merge.
