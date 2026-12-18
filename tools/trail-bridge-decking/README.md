@@ -54,7 +54,17 @@ Inside an iframe the site header is hidden.
 | `template.html` | The page layout, with `{{ value }}` holes filled in from `app.js` |
 | `app.js` | Inputs, calculations and drawing values |
 | `template.js` | Reads `template.html` and renders it with Preact |
+| `usage.js` | Anonymous usage log (see below) |
 | `style.css` | Styles for this tool |
 | `vendor/` | Preact 10.29.8 (MIT license) |
+
+## Usage log
+
+The live calculator records each calculation in the Trail Tools database: the
+inputs, the results, the date, a random code for the page visit, a bridge
+number within that visit, the device type (phone, tablet or desktop) and
+whether the page is embedded in another site. It records no names, email
+addresses, IP addresses or cookies. Local copies and pull request previews do
+not record anything.
 
 Designed and specified by Curtis Storm. Code written with AI assistance (Claude).
