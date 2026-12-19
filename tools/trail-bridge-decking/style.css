@@ -61,3 +61,5 @@ html.is-clear.is-print,html.is-clear.is-print body,html.is-clear.is-print #app,h
 .is-embedded .tt-root{background:transparent !important}
 .is-embedded .tt-root > main{padding:4px 6px 24px 0 !important}
 .is-embedded .tt-root > footer{padding-left:0 !important;padding-right:6px !important}
+/* When the inputs stack above the results (phones and small tablets), the input box spans the full width like the email box above it */
+@media (max-width:991px){.tt-inputs{max-width:none !important;flex-basis:100% !important}}
