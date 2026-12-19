@@ -49,3 +49,8 @@ html.is-clear.is-print,html.is-clear.is-print body,html.is-clear.is-print #app,h
 .is-clear #pdf-top span[style*="padding"],.is-clear #pdf-side span[style*="padding"]{background-color:#fff!important}
 .is-print .tt-rs-cut-t{line-height:1.3}
 .is-print .tt-rs-cut-s{line-height:1.3;margin-top:0!important}
+
+/* Spinner in the Email me the PDF button while sending */
+.tt-spin{display:inline-block;width:16px;height:16px;margin-right:10px;vertical-align:-2px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:tt-spin .8s linear infinite}
+@keyframes tt-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.tt-spin{animation-duration:2.4s}}

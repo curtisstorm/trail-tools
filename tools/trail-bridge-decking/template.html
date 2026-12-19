@@ -446,7 +446,10 @@
           </sc-if>
           <p style="margin: 14px 0 0; font-size: 14px; color: #2b3238">The PDF and images are based on the selections above.</p>
           <label aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden">Website <input type="text" tabindex="-1" autocomplete="off" value="{{ website }}" onInput="{{ setWebsite }}"></label>
-          <button type="button" class="btn-calc" onClick="{{ sendPdf }}" disabled="{{ sending }}" style="margin-top: 16px; width: 100%; max-width: 320px; min-height: 52px; border: 2px solid #2f5d3a; border-radius: 6px; background: #2f5d3a; color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{ sendLabel }}</button>
+          <button type="button" class="btn-calc" onClick="{{ sendPdf }}" disabled="{{ sending }}" style="margin-top: 16px; width: 100%; max-width: 320px; min-height: 52px; border: 2px solid #2f5d3a; border-radius: 6px; background: #2f5d3a; color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer"><sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}"><span class="tt-spin" aria-hidden="true"></span></sc-if>{{ sendLabel }}</button>
+          <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="margin-top: 12px; max-width: 560px; font-size: 14px; line-height: 1.45; color: #1f2a38; background: #F6F7F5; border-left: 4px solid #2C3E50; border-radius: 4px; padding: 8px 10px"><strong>Building your PDF and images.</strong> This takes about 20 seconds. Keep this page open until it says Sent.</div>
+          </sc-if>
           <p style="margin: 10px 0 0; font-size: 13px; color: #55606a">See the <a href="https://curtisstorm.com/privacy/" target="_blank" rel="noopener" style="color: #2f5d3a">privacy policy</a>.</p>
           <sc-if value="{{ sendErrMsg }}" hint-placeholder-val="{{ false }}">
             <div role="alert" style="margin-top: 12px; font-size: 14px; font-weight: 600; color: #8a1c14; background: #fdecea; border-left: 4px solid #b3261e; border-radius: 4px; padding: 8px 10px">{{ sendErrText }}</div>
