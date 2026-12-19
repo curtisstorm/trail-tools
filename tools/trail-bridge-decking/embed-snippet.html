@@ -1,0 +1,43 @@
+<!-- Trail Bridge Decking Calculator: paste into a Custom HTML block. -->
+<iframe id="tt-decking" src="https://trail-tools-6dcaa.web.app/tools/trail-bridge-decking/" title="Trail Bridge Decking Calculator" scrolling="no" style="display:block;width:100%;height:1600px;border:0;overflow:hidden"></iframe>
+<script>
+(function () {
+  var frame = document.getElementById('tt-decking');
+  var ORIGIN = 'https://trail-tools-6dcaa.web.app';
+  var OFFSET = 90; // height of the site's sticky header, so scrolling and pop-ups stay below it
+  function viewport() {
+    var r = frame.getBoundingClientRect();
+    var visibleTop = Math.max(OFFSET, r.top); // below the site header
+    var top = Math.max(0, visibleTop - r.top);
+    var height = Math.min(window.innerHeight, r.bottom) - visibleTop;
+    frame.contentWindow.postMessage({ trailTools: 'viewport', top: top, height: Math.max(0, height) }, ORIGIN);
+  }
+  function scrollTo(y, ms) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!ms || reduce) { window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); return; }
+    var start = window.pageYOffset, dist = y - start, t0 = null, stop = false;
+    var cancel = function () { stop = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { window.addEventListener(e, cancel, { once: true, passive: true }); });
+    requestAnimationFrame(function step(t) {
+      if (stop) return;
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      window.scrollTo(0, start + dist * e);
+      if (k < 1) requestAnimationFrame(step);
+    });
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (e.origin !== ORIGIN || e.source !== frame.contentWindow || !d) return;
+    if (d.trailTools === 'height' && d.height > 0) { frame.style.height = Math.ceil(d.height) + 'px'; viewport(); }
+    if (d.trailTools === 'scroll') {
+      var frameTop = frame.getBoundingClientRect().top + window.pageYOffset;
+      var y = frameTop + d.top - (d.block === 'center' ? Math.max(0, (window.innerHeight - (d.height || 0)) / 2) : OFFSET);
+      scrollTo(Math.max(0, y), d.ms);
+    }
+  });
+  window.addEventListener('scroll', viewport, { passive: true });
+  window.addEventListener('resize', viewport);
+  frame.addEventListener('load', viewport);
+})();
+</script>

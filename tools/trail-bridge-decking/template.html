@@ -1,4 +1,4 @@
-<div style="min-height: 100vh; background: #F6F7F5; color: #2b3238; font-family: var(--font-body, 'Sora', system-ui, sans-serif); font-size: 16px; line-height: 1.5">
+<div class="tt-root" style="min-height: 100vh; background: #F6F7F5; color: #2b3238; font-family: var(--font-body, 'Sora', system-ui, sans-serif); font-size: 16px; line-height: 1.5">
   <header class="site-header pdf-hide">
     <div class="container">
       <a class="brand" href="../../">Trail Tools</a>
@@ -213,8 +213,8 @@
       </section>
 
       <sc-if value="{{ lumberHelp }}" hint-placeholder-val="{{ false }}">
-<div onClick="{{ closeLumberBackdrop }}" style="position: fixed; inset: 0; background: rgba(31,42,56,0.55); z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 60px 20px">
-<div role="dialog" aria-label="Lumber source" style="position: relative; width: 100%; max-width: 640px; max-height: calc(100vh - 120px); overflow: auto; background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 24px 28px; font-size: 15px; line-height: 1.55; color: #2b3238">
+<div onClick="{{ closeLumberBackdrop }}" style="position: fixed; left: 0; right: 0; top: var(--tt-vp-top, 0px); height: var(--tt-vp-h, 100vh); background: rgba(31,42,56,0.55); z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 60px 20px">
+<div role="dialog" aria-label="Lumber source" style="position: relative; width: 100%; max-width: 640px; max-height: calc(var(--tt-vp-h, 100vh) - 120px); overflow: auto; background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 24px 28px; font-size: 15px; line-height: 1.55; color: #2b3238">
 <button type="button" onClick="{{ closeLumberHelp }}" aria-label="Close" title="Close" style="position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 6px; border: 2px solid #1f2a38; background: #1f2a38; color: #fff; font-size: 20px; line-height: 1; cursor: pointer">&times;</button>
 <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 26px; font-weight: 700; color: #2C3E50; margin: 0 0 16px">Lumber source</div>
 <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 20px; font-weight: 700; color: #2C3E50; margin: 0 0 8px">Store-bought (Nominal sizes)</div>
@@ -272,7 +272,7 @@
             </div>
           </div>
           <sc-if value="{{ zp.open }}" hint-placeholder-val="{{ false }}">
-            <div onClick="{{ closeZoom }}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 1000; background: rgba(31, 42, 56, 0.55)"></div>
+            <div onClick="{{ closeZoom }}" aria-hidden="true" style="position: fixed; left: 0; right: 0; top: var(--tt-vp-top, 0px); height: var(--tt-vp-h, 100vh); z-index: 1000; background: rgba(31, 42, 56, 0.55)"></div>
           </sc-if>
           <div style="{{ zp.wrap }}">
           <sc-if value="{{ zp.closed }}" hint-placeholder-val="{{ true }}">
@@ -315,7 +315,7 @@
             <div class="pdf-vtitle" style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50"><span class="pdf-hide">Trail Bridge Deck Plan - </span>Side View</div>
           </div>
           <sc-if value="{{ zs.open }}" hint-placeholder-val="{{ false }}">
-            <div onClick="{{ closeZoom }}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 1000; background: rgba(31, 42, 56, 0.55)"></div>
+            <div onClick="{{ closeZoom }}" aria-hidden="true" style="position: fixed; left: 0; right: 0; top: var(--tt-vp-top, 0px); height: var(--tt-vp-h, 100vh); z-index: 1000; background: rgba(31, 42, 56, 0.55)"></div>
           </sc-if>
           <div style="{{ zs.wrap }}">
           <sc-if value="{{ zs.closed }}" hint-placeholder-val="{{ true }}">
@@ -525,6 +525,8 @@
       </div>
       <div style="flex: 1 1 260px; min-width: 0">
         <h2 style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 22px; font-weight: 700; color: #2C3E50; margin: 0 0 12px">Release notes</h2>
+        <p style="margin: 0 0 4px; font-weight: 700; color: #2C3E50">v1.0 (December 2026)</p>
+        <p style="margin: 0">First release. Plans cross-decking for pedestrian and bicycle trail bridges: board size, gap, a dimensioned deck plan with top and side views, a buy list, cut instructions and install steps. The plan can be emailed as a PDF with images of the drawings.</p>
       </div>
     </div>
     <p class="tt-credit">Designed and specified by Curtis Storm. Code written with AI assistance (Claude).</p>

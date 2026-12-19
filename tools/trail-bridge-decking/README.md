@@ -56,8 +56,23 @@ Inside an iframe the site header is hidden.
 | `template.js` | Reads `template.html` and renders it with Preact |
 | `usage.js` | Anonymous usage log (see below) |
 | `style.css` | Styles for this tool |
+| `embed-snippet.html` | Code to paste into the host page to embed the calculator |
 | `appcheck.js` | Bot check for the email form (Firebase App Check with reCAPTCHA Enterprise) |
 | `vendor/` | Preact 10.29.8 (MIT license); Firebase JS SDK 13.5.1 app and App Check, bundled into one file (Apache-2.0) |
+
+## Embedding on a website
+
+Paste the contents of `embed-snippet.html` into an HTML block on the page. The
+iframe grows to fit the calculator, so the page scrolls as one. The snippet
+also scrolls the page when the calculator asks (for example, to the results
+or the email form) and tells the calculator which part of it is on screen, so
+pop-ups open where people are looking. Set `OFFSET` in the snippet to the
+height of the site's sticky header.
+
+Direct visits to the hosted copy of this page go to
+https://curtisstorm.com/free-tools/trail-bridge-decking-calculator/
+(see `assets/js/trail.js`). The hosted copy is marked noindex. Add `?embed=1`
+to the URL to open it directly for testing.
 
 ## Usage log
 
