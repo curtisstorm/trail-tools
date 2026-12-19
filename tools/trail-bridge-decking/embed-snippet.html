@@ -1,6 +1,7 @@
 <!-- Trail Bridge Decking Calculator: paste into a Custom HTML block. -->
 <iframe id="tt-decking" src="https://trail-tools-6dcaa.web.app/tools/trail-bridge-decking/" title="Trail Bridge Decking Calculator" scrolling="no" style="display:block;width:100%;height:1600px;border:0;overflow:hidden"></iframe>
 <script>
+// No double-ampersand or less-than signs here: WordPress rewrites them and the script stops working.
 (function () {
   var frame = document.getElementById('tt-decking');
   var ORIGIN = 'https://trail-tools-6dcaa.web.app';
@@ -13,7 +14,7 @@
     frame.contentWindow.postMessage({ trailTools: 'viewport', top: top, height: Math.max(0, height) }, ORIGIN);
   }
   function scrollTo(y, ms) {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
     if (!ms || reduce) { window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); return; }
     var start = window.pageYOffset, dist = y - start, t0 = null, stop = false;
     var cancel = function () { stop = true; };
@@ -21,15 +22,15 @@
     requestAnimationFrame(function step(t) {
       if (stop) return;
       if (t0 === null) t0 = t;
-      var k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      var k = Math.min(1, (t - t0) / ms), e = 0.5 > k ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       window.scrollTo(0, start + dist * e);
-      if (k < 1) requestAnimationFrame(step);
+      if (1 > k) requestAnimationFrame(step);
     });
   }
   window.addEventListener('message', function (e) {
     var d = e.data;
     if (e.origin !== ORIGIN || e.source !== frame.contentWindow || !d) return;
-    if (d.trailTools === 'height' && d.height > 0) { frame.style.height = Math.ceil(d.height) + 'px'; viewport(); }
+    if (d.trailTools === 'height' ? d.height > 0 : false) { frame.style.height = Math.ceil(d.height) + 'px'; viewport(); }
     if (d.trailTools === 'scroll') {
       var frameTop = frame.getBoundingClientRect().top + window.pageYOffset;
       var y = frameTop + d.top - (d.block === 'center' ? Math.max(0, (window.innerHeight - (d.height || 0)) / 2) : OFFSET);
