@@ -373,8 +373,8 @@
           <div style="display: flex; flex-wrap: wrap; gap: 0 28px">
           <sc-for list="{{ rs.cuts }}" as="c" hint-placeholder-count="2">
             <div class="tt-rs-cut">
-              <div style="font-size: 15px; font-weight: 600">{{ c.title }}</div>
-              <div style="font-size: 13px; color: #55606a; margin: 2px 0 8px">{{ c.sub }}</div>
+              <div class="tt-rs-cut-t" style="font-size: 15px; font-weight: 600">{{ c.title }}</div>
+              <div class="tt-rs-cut-s" style="font-size: 13px; color: #55606a; margin: 2px 0 8px">{{ c.sub }}</div>
               <div style="position: relative; container-type: inline-size; width: {{ c.boxW }}; max-width: 100%">
               <svg viewBox="{{ c.vb }}" width="100%" role="img" aria-label="{{ c.title }}" style="display: block">
                 <defs><pattern id="tt-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"></rect><line x1="0" y1="0" x2="0" y2="8" stroke="#d6d1c4" stroke-width="3"></line></pattern></defs>
