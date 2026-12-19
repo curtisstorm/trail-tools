@@ -4,7 +4,7 @@
 (function () {
   var frame = document.getElementById('tt-decking');
   var ORIGIN = 'https://trail-tools-6dcaa.web.app';
-  var OFFSET = 90; // height of the site's sticky header, so scrolling and pop-ups stay below it
+  var OFFSET = 16; // space above a scroll target; raise it to the header height if the site header ever becomes sticky
   function viewport() {
     var r = frame.getBoundingClientRect();
     var visibleTop = Math.max(OFFSET, r.top); // below the site header
