@@ -779,6 +779,25 @@ class Calculator extends DCLogic {
         self.setState({ mode: 'store', lenFt: '', lenIn: '', widFt: '', widIn: '', use: '', size: '2x6', opt: 'gap', wet: false, stocks: [8, 10, 12, 16], custom: false, tried: false, shown: false, wetAuto: false, adaEx: false, ada60: false, showStr: true, rot: false, thick: 0, projName: '', email: '', optIn: false, agree: false, sent: '', emailTried: false, sendErr: '', website: '' });
         var el = document.getElementById('inputs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       },
+      goEmail: function () {
+        // Scroll slowly to the email box so people see the results on the way down.
+        var box = document.getElementById('email-box'); if (!box) return;
+        var field = box.querySelector('input[type=email]');
+        var done = function () { if (field) field.focus({ preventScroll: true }); };
+        var start = window.pageYOffset, end = Math.max(0, start + box.getBoundingClientRect().top - 24), dist = end - start;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { window.scrollTo(0, end); done(); return; }
+        var ms = Math.min(2600, Math.max(900, Math.abs(dist) * 0.6)), t0 = null, stop = false;
+        var cancel = function () { stop = true; };
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { window.addEventListener(e, cancel, { once: true, passive: true }); });
+        var step = function (t) {
+          if (stop) return;
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          window.scrollTo(0, start + dist * e);
+          if (k < 1) requestAnimationFrame(step); else done();
+        };
+        requestAnimationFrame(step);
+      },
       backToInputs: function () { var el = document.getElementById('inputs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
       uses: USES, hasUse: hasUse && !blocked && !!S.shown, needUse: !(hasUse && !blocked && S.shown),
       tooWide: tooWide,

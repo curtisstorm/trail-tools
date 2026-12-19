@@ -253,6 +253,10 @@
           </sc-if>
         </section>
 
+        <sc-if value="{{ emailOn }}">
+        <button type="button" class="pdf-hide" onClick="{{ goEmail }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #2f5d3a; color: #fff; border: 2px solid #2f5d3a; border-radius: 6px; padding: 10px 16px; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer"><span style="display: inline-block; padding: 1px 8px; border-radius: 999px; background: #FFE95C; color: #1f2a38; font-size: 13px; letter-spacing: .5px">FREE</span>Email me this plan and images of the drawings <span aria-hidden="true">&#8595;</span></button>
+        </sc-if>
+
         <!-- CAD DRAWING -->
         <figure class="pdf-fig" style="margin: 0; background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 16px">
           <div class="pdf-only pdf-head"><span>Trail Bridge Decking Calculator</span><span>{{ printDate }}</span></div>
@@ -419,7 +423,7 @@
 
         <!-- EMAIL THIS PLAN: optional project name + email; opt-in list signup stays unchecked; hidden Website field catches bots -->
         <sc-if value="{{ emailOn }}">
-        <section class="pdf-hide" aria-label="Email this plan" style="background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 20px">
+        <section class="pdf-hide" id="email-box" aria-label="Email this plan" style="background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 20px">
           <h2 class="tt-rs-h2">Email this plan</h2>
           <p style="margin: 0 0 16px; font-size: 15px; color: #2b3238">Get a PDF of the plan with the top and side views, specifications, purchase list, cuts and install steps. Separate image files of both views come with it, in color and in black and white. Use it for grant proposals, fundraising and work days.</p>
           <div style="display: flex; flex-direction: column; gap: 14px; max-width: 520px">
