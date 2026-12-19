@@ -5,6 +5,15 @@ import { warmUp, getAppCheckToken } from './appcheck.js';
 
 const usageLog = createUsageLog();
 
+// Scrolls an element into view. Inside a host page that sizes the iframe to
+// fit, the host page scrolls instead (see assets/js/trail.js).
+function scrollToEl(el, block) {
+  var y = el.getBoundingClientRect().top + window.pageYOffset;
+  if (window.TrailTools && window.TrailTools.scrollToY(y, { block: block, height: el.offsetHeight })) return;
+  el.scrollIntoView({ behavior: 'smooth', block: block });
+}
+
+
 // Email: the sendPlan function in the private trail-tools-server repo sends the plan.
 const EMAIL_ENABLED = true;
 const SEND_URL = 'https://us-central1-trail-tools-6dcaa.cloudfunctions.net/sendPlan';
@@ -368,7 +377,7 @@ class Calculator extends DCLogic {
       var isOpen = S.zoomOpen === key;
       return {
         open: isOpen, closed: !isOpen, ref: self._refs[key],
-        wrap: isOpen ? 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(1100px, calc(100vw - 32px)); height: min(820px, calc(100vh - 32px)); z-index: 1001; background: #fff; border: 1.5px solid #2b3238; border-radius: 12px; box-shadow: 4px 4px 0 #2b3238; display: flex; flex-direction: column; padding: 12px 16px 16px; box-sizing: border-box' : 'position: relative; background: #fbfaf6; border: 1px solid #e6e0d3',
+        wrap: isOpen ? 'position: fixed; top: calc(var(--tt-vp-top, 0px) + var(--tt-vp-h, 100vh) / 2); left: 50%; transform: translate(-50%, -50%); width: min(1100px, calc(100vw - 32px)); height: min(820px, calc(var(--tt-vp-h, 100vh) - 32px)); z-index: 1001; background: #fff; border: 1.5px solid #2b3238; border-radius: 12px; box-shadow: 4px 4px 0 #2b3238; display: flex; flex-direction: column; padding: 12px 16px 16px; box-sizing: border-box' : 'position: relative; background: #fbfaf6; border: 1px solid #e6e0d3',
         scroll: isOpen ? 'flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; background: #fbfaf6; border: 1px solid #e6e0d3; border-radius: 6px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none' : 'cursor: zoom-in',
         inner: isOpen ? 'flex: none; margin: auto 0; width: ' + ((S.zoom || 1) * 100) + '%; min-width: 100%' : '',
         openZoom: function () { self.setState({ zoomOpen: key, zoom: 1 }); },
@@ -772,15 +781,15 @@ class Calculator extends DCLogic {
       toggleStr: function () { self.setState({ showStr: !S.showStr }); }, showStr: !!S.showStr,
       toggleWet: function () { self.setState({ wet: !S.wet, wetAuto: false }); },
       calculate: function () {
-        if (!S.use || blocked) { self.setState({ tried: true }); if (S.use && adaNarrow) { var aw = document.getElementById('ada-width-warn'); if (aw) aw.scrollIntoView({ behavior: 'smooth', block: 'center' }); var wf = document.querySelector('input[aria-label^="Width"]'); if (wf) wf.focus({ preventScroll: true }); return; } if (S.use && tooWide) { var mw = document.getElementById('max-width-warn'); if (mw) mw.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } if (S.use && needThick) { var tg = document.getElementById('thick-group'); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } if (S.use && (noLength || noWidth)) { var lf = document.querySelector('input[aria-label^="' + (noLength ? 'Length' : 'Width') + '"]'); if (lf) { lf.scrollIntoView({ behavior: 'smooth', block: 'center' }); lf.focus({ preventScroll: true }); } return; } if (S.use) return; var sel = document.querySelector('#inputs select'); if (sel) sel.focus(); return; }
+        if (!S.use || blocked) { self.setState({ tried: true }); if (S.use && adaNarrow) { var aw = document.getElementById('ada-width-warn'); if (aw) scrollToEl(aw, 'center'); var wf = document.querySelector('input[aria-label^="Width"]'); if (wf) wf.focus({ preventScroll: true }); return; } if (S.use && tooWide) { var mw = document.getElementById('max-width-warn'); if (mw) scrollToEl(mw, 'center'); return; } if (S.use && needThick) { var tg = document.getElementById('thick-group'); if (tg) scrollToEl(tg, 'center'); return; } if (S.use && (noLength || noWidth)) { var lf = document.querySelector('input[aria-label^="' + (noLength ? 'Length' : 'Width') + '"]'); if (lf) { scrollToEl(lf, 'center'); lf.focus({ preventScroll: true }); } return; } if (S.use) return; var sel = document.querySelector('#inputs select'); if (sel) sel.focus(); return; }
         self.setState({ calcs: (S.calcs || 0) + 1, shown: true }); // one counted calculation
         usageLog.calculate(self._usage);
-        var el = document.getElementById('results'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var el = document.getElementById('results'); if (el) scrollToEl(el, 'start');
       },
       reset: function () {
         usageLog.reset();
         self.setState({ mode: 'store', lenFt: '', lenIn: '', widFt: '', widIn: '', use: '', size: '2x6', opt: 'gap', wet: false, stocks: [8, 10, 12, 16], custom: false, tried: false, shown: false, wetAuto: false, adaEx: false, ada60: false, showStr: true, rot: false, thick: 0, projName: '', email: '', optIn: false, agree: false, sent: '', emailTried: false, sendErr: '', website: '' });
-        var el = document.getElementById('inputs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var el = document.getElementById('inputs'); if (el) scrollToEl(el, 'start');
       },
       goEmail: function () {
         // Scroll slowly to the email box so people see the results on the way down.
@@ -788,6 +797,12 @@ class Calculator extends DCLogic {
         var field = box.querySelector('input[type=email]');
         var done = function () { if (field) field.focus({ preventScroll: true }); };
         var start = window.pageYOffset, end = Math.max(0, start + box.getBoundingClientRect().top - 24), dist = end - start;
+        if (window.TrailTools && window.TrailTools.hostSized()) {
+          var hostMs = Math.min(2600, Math.max(900, Math.abs(dist) * 0.6));
+          window.TrailTools.scrollToY(start + box.getBoundingClientRect().top, { block: 'start', ms: hostMs });
+          setTimeout(done, hostMs + 100);
+          return;
+        }
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { window.scrollTo(0, end); done(); return; }
         var ms = Math.min(2600, Math.max(900, Math.abs(dist) * 0.6)), t0 = null, stop = false;
         var cancel = function () { stop = true; };
@@ -801,7 +816,7 @@ class Calculator extends DCLogic {
         };
         requestAnimationFrame(step);
       },
-      backToInputs: function () { var el = document.getElementById('inputs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+      backToInputs: function () { var el = document.getElementById('inputs'); if (el) scrollToEl(el, 'start'); },
       uses: USES, hasUse: hasUse && !blocked && !!S.shown, needUse: !(hasUse && !blocked && S.shown),
       tooWide: tooWide,
       adaWidRole: adaNarrow ? 'alert' : 'note',

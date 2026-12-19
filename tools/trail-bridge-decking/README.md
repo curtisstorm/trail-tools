@@ -17,7 +17,7 @@ trail use, the boards to buy, the cuts to make and a dimensioned deck plan.
 
 ## Live link
 
-https://trail-tools-6dcaa.web.app/tools/trail-bridge-decking/
+https://curtisstorm.com/free-tools/trail-bridge-decking-calculator/
 
 ## How to use it
 
@@ -34,18 +34,6 @@ and a table comparing every board size for that bridge.
 The calculator is a planning aid only. It does not design stringers or check
 loads. Have a qualified person design the bridge structure.
 
-## Embedding
-
-```html
-<iframe
-  src="https://trail-tools-6dcaa.web.app/tools/trail-bridge-decking/"
-  title="Trail Bridge Decking Calculator"
-  style="width: 100%; height: 2400px; border: 0"
-  loading="lazy"></iframe>
-```
-
-Inside an iframe the site header is hidden.
-
 ## Files
 
 | File | What it holds |
@@ -56,8 +44,23 @@ Inside an iframe the site header is hidden.
 | `template.js` | Reads `template.html` and renders it with Preact |
 | `usage.js` | Anonymous usage log (see below) |
 | `style.css` | Styles for this tool |
+| `embed-snippet.html` | Code to paste into the host page to embed the calculator |
 | `appcheck.js` | Bot check for the email form (Firebase App Check with reCAPTCHA Enterprise) |
 | `vendor/` | Preact 10.29.8 (MIT license); Firebase JS SDK 13.5.1 app and App Check, bundled into one file (Apache-2.0) |
+
+## Embedding
+
+Paste the contents of `embed-snippet.html` into an HTML block on the page. The
+iframe grows to fit the calculator (the site header is hidden inside it), so the page scrolls as one. The snippet
+also scrolls the page when the calculator asks (for example, to the results
+or the email form) and tells the calculator which part of it is on screen, so
+pop-ups open where people are looking. Set `OFFSET` in the snippet to the
+height of the site's sticky header.
+
+Direct visits to the hosted copy of this page go to
+https://curtisstorm.com/free-tools/trail-bridge-decking-calculator/
+(see `assets/js/trail.js`). The hosted copy is marked noindex. Add `?embed=1`
+to the URL to open it directly for testing.
 
 ## Usage log
 
