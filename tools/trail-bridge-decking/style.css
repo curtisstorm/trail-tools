@@ -26,5 +26,21 @@ input,select{font:inherit}
 .is-bw #pdf-top rect,.is-bw #pdf-side rect{fill:#fff!important}
 .is-print #pdf-top,.is-print #pdf-side,.is-print #pdf-top *,.is-print #pdf-side *{background-color:#fff!important}
 .is-print .tt-rs-h3{break-after:avoid}
-.is-print .pdf-note{display:block!important}
-.pdf-note{display:none}
+.pdf-only{display:none}
+.is-print .pdf-only{display:block!important}
+.is-print .pdf-head{display:flex!important;justify-content:space-between;font-size:11px;padding-bottom:5px;border-bottom:1px solid #000;margin:0 0 18px}
+.is-print .pdf-fig>div:nth-child(2){margin-top:0!important;border-bottom:0!important}
+.is-print .pdf-proj{font-family:var(--font-heading,'Barlow Semi Condensed','Arial Narrow',sans-serif)!important;font-size:30px!important;margin-bottom:0!important}
+.is-print .pdf-proj~.pdf-title{font-size:23px!important}
+.is-print .pdf-dims{font-size:15px!important;margin-top:0!important}
+.is-print .pdf-vhead{break-after:avoid;break-inside:avoid;flex-direction:column;justify-content:flex-start!important;gap:0!important}
+.is-print .pdf-vtitle{font-size:15px!important}
+.is-print .pdf-vsub{font-size:10px!important}
+.is-print .pdf-fig div:has(#pdf-top),.is-print .pdf-fig div:has(#pdf-side){background:#fff!important;border-color:transparent!important}
+.is-print .pdf-boards{font-size:12px!important;margin-top:40px!important}
+.is-print .pdf-row{font-weight:400!important}
+.is-print #results span[style*="border: 1px solid"]{border-color:#000!important}
+.is-print .pdf-note{margin:16px 0 0;padding-top:8px;border-top:1px solid #000!important;font-size:10px;line-height:1.5;break-inside:avoid}
+.is-print .tt-rs-row dt,.is-print .tt-rs-row dd{padding:7.5px 0}
+.is-print .tt-rs-ol li{padding:5px 0 5px 4px}
+.is-print #pdf-top,.is-print #pdf-side{break-inside:avoid}

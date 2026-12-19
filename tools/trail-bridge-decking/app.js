@@ -805,6 +805,7 @@ class Calculator extends DCLogic {
       rs: rs,
       hasWarn: warns.length > 0, warn: warns.join(' '),
       d: d,
+      printDate: PRINT ? new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'long', day: 'numeric', year: 'numeric' }) : '',
       emailOn: EMAIL_ENABLED
     };
   }

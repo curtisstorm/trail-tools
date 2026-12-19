@@ -238,15 +238,16 @@
 
         <!-- CAD DRAWING -->
         <figure class="pdf-fig" style="margin: 0; background: #fff; border: 1.5px solid #2b3238; border-radius: 16px; box-shadow: 4px 4px 0 #2b3238; padding: 16px">
+          <div class="pdf-only pdf-head"><span>Trail Bridge Decking Calculator</span><span>{{ printDate }}</span></div>
           <div style="text-align: center; margin: 4px 0 16px; padding-bottom: 14px; border-bottom: 1px solid #dee1e4">
-            <sc-if value="{{ hasProj }}" hint-placeholder-val="{{ false }}"><div style="font-size: 24px; font-weight: 700; color: #55606a; margin-bottom: 4px">{{ projTitle }}</div></sc-if>
-            <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 32px; font-weight: 700; line-height: 1.2; color: #2C3E50">Trail Bridge Deck Plan</div>
-            <div style="font-size: 20px; font-weight: 700; color: #2b3238; margin-top: 4px">{{ planDims }}</div>
+            <sc-if value="{{ hasProj }}" hint-placeholder-val="{{ false }}"><div class="pdf-proj" style="font-size: 24px; font-weight: 700; color: #55606a; margin-bottom: 4px">{{ projTitle }}</div></sc-if>
+            <div class="pdf-title" style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 32px; font-weight: 700; line-height: 1.2; color: #2C3E50">Trail Bridge Deck Plan</div>
+            <div class="pdf-dims" style="font-size: 20px; font-weight: 700; color: #2b3238; margin-top: 4px">{{ planDims }}</div>
           </div>
-          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px">
-            <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Trail Bridge Deck Plan - Top View</div>
+          <div class="pdf-vhead" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px">
+            <div class="pdf-vtitle" style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50"><span class="pdf-hide">Trail Bridge Deck Plan - </span>Top View</div>
             <div style="display: flex; align-items: center; gap: 10px">
-              <div style="font-size: 13px; color: #55606a">Plan view · Units: inches · Not to scale</div>
+              <div class="pdf-vsub" style="font-size: 13px; color: #55606a">Plan view · Units: inches · Not to scale</div>
             </div>
           </div>
           <sc-if value="{{ zp.open }}" hint-placeholder-val="{{ false }}">
@@ -289,8 +290,8 @@
           </div>
           </div>
           <!-- SIDE VIEW -->
-          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 16px 0 8px">
-            <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50">Trail Bridge Deck Plan - Side View</div>
+          <div class="pdf-vhead" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 16px 0 8px">
+            <div class="pdf-vtitle" style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 19px; font-weight: 700; color: #2C3E50"><span class="pdf-hide">Trail Bridge Deck Plan - </span>Side View</div>
           </div>
           <sc-if value="{{ zs.open }}" hint-placeholder-val="{{ false }}">
             <div onClick="{{ closeZoom }}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 1000; background: rgba(31, 42, 56, 0.55)"></div>
@@ -332,9 +333,9 @@
           </div>
           </div>
           </div>
-          <div style="margin-top: 10px; font-size: 14px; line-height: 1.5; color: #2b3238">
+          <div class="pdf-boards" style="margin-top: 10px; font-size: 14px; line-height: 1.5; color: #2b3238">
             <div style="font-weight: 700; color: #2C3E50">Boards:</div>
-            <sc-for list="{{ rs.deckRows }}" as="dr" hint-placeholder-count="2"><div style="font-weight: 600">{{ dr.t }}</div></sc-for>
+            <sc-for list="{{ rs.deckRows }}" as="dr" hint-placeholder-count="2"><div class="pdf-row" style="font-weight: 600">{{ dr.t }}</div></sc-for>
             <sc-if value="{{ rs.hasGapNote }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 8px"><div style="font-weight: 700; color: #2C3E50">Gap:</div><div>{{ rs.gapNote }}</div></div></sc-if>
           </div>
           <label class="pdf-hide" style="display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 10px 12px; background: #F6F7F5; border: 1.5px solid #2b3238; border-radius: 6px; cursor: pointer">
@@ -396,7 +397,7 @@
           <ol class="tt-rs-ol">
             <sc-for list="{{ rs.steps }}" as="st" hint-placeholder-count="8"><li>{{ st.t }}</li></sc-for>
           </ol>
-          <p class="pdf-note" style="margin: 16px 0 0; font-size: 14px; break-inside: avoid"><strong>Planning aid only.</strong> This plan estimates deck board counts, cuts and spacing for pedestrian and bicycle trail bridges. It is not a structural design. Stringers are not included in this plan. A qualified person must work out the stringers for the bridge's intended use and review the bridge design before it is built. Follow the codes, accessibility standards and land manager rules that apply to your trail.</p>
+          <p class="pdf-only pdf-note"><strong>Planning aid only.</strong> This plan estimates deck board counts, cuts and spacing for pedestrian and bicycle trail bridges. It is not a structural design. Stringers are not included in this plan. A qualified person must work out the stringers for the bridge's intended use and review the bridge design before it is built. Follow the codes, accessibility standards and land manager rules that apply to your trail.</p>
         </section>
 
         <!-- EMAIL THIS PLAN: optional project name + email; opt-in list signup stays unchecked; hidden Website field catches bots -->
