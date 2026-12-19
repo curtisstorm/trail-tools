@@ -59,5 +59,5 @@ html.is-clear.is-print,html.is-clear.is-print body,html.is-clear.is-print #app,h
 .is-embedded .tt-root{min-height:0 !important}
 /* Embedded on a website: blend into the host page and line up with its content edges */
 .is-embedded .tt-root{background:transparent !important}
-.is-embedded .tt-root > main{padding:4px 0 24px !important}
-.is-embedded .tt-root > footer{padding-left:0 !important;padding-right:0 !important}
+.is-embedded .tt-root > main{padding:4px 6px 24px 0 !important}
+.is-embedded .tt-root > footer{padding-left:0 !important;padding-right:6px !important}
