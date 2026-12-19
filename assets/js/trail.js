@@ -41,8 +41,12 @@
   var root = document.documentElement;
   var hostSeen = false;
 
-  function sendHeight() {
-    var h = Math.ceil(document.body ? document.body.scrollHeight : root.scrollHeight);
+  var lastHeight = 0;
+  function sendHeight(force) {
+    var b = document.body;
+    var h = Math.ceil(Math.max(root.scrollHeight, root.getBoundingClientRect().height, b ? b.scrollHeight : 0, b ? b.getBoundingClientRect().height : 0));
+    if (!force && h === lastHeight) return;
+    lastHeight = h;
     window.parent.postMessage({ trailTools: "height", height: h }, "*");
   }
 
@@ -52,15 +56,26 @@
       if (e.source !== window.parent || !d || d.trailTools !== "viewport") return;
       var top = Number(d.top), height = Number(d.height);
       if (!isFinite(top) || !isFinite(height)) return;
+      if (!hostSeen) sendHeight(true); // the host page is listening now
       hostSeen = true;
       root.classList.add("is-host-sized");
       root.style.setProperty("--tt-vp-top", Math.max(0, Math.round(top)) + "px");
       root.style.setProperty("--tt-vp-h", Math.max(200, Math.round(height)) + "px");
     });
     var start = function () {
-      sendHeight();
-      if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
-      else setInterval(sendHeight, 1000);
+      sendHeight(true);
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(function () { sendHeight(); });
+        ro.observe(document.body);
+        ro.observe(root);
+      }
+      // Fonts and late content can change the height without a resize event
+      // in some browsers, so check again for a while and after each click.
+      var checks = 0;
+      var timer = setInterval(function () { sendHeight(); if (++checks > 40) clearInterval(timer); }, 500);
+      window.addEventListener("load", function () { sendHeight(true); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sendHeight(true); });
+      document.addEventListener("click", function () { setTimeout(sendHeight, 50); setTimeout(sendHeight, 600); }, true);
     };
     if (document.body) start();
     else document.addEventListener("DOMContentLoaded", start);
