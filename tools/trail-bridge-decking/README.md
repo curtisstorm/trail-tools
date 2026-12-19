@@ -56,7 +56,8 @@ Inside an iframe the site header is hidden.
 | `template.js` | Reads `template.html` and renders it with Preact |
 | `usage.js` | Anonymous usage log (see below) |
 | `style.css` | Styles for this tool |
-| `vendor/` | Preact 10.29.8 (MIT license) |
+| `appcheck.js` | Bot check for the email form (Firebase App Check with reCAPTCHA Enterprise) |
+| `vendor/` | Preact 10.29.8 (MIT license); Firebase JS SDK 13.5.1 app and App Check, bundled into one file (Apache-2.0) |
 
 ## Usage log
 

@@ -1,6 +1,7 @@
 // Trail Bridge Decking Calculator: inputs, calculations and drawing values.
 import { DCLogic, mount } from './template.js';
 import { createUsageLog } from './usage.js';
+import { warmUp, getAppCheckToken } from './appcheck.js';
 
 const usageLog = createUsageLog();
 
@@ -10,6 +11,7 @@ const SEND_URL = 'https://us-central1-trail-tools-6dcaa.cloudfunctions.net/sendP
 const SEND_ERRORS = {
   'bad-email': 'That email address did not work. Check it and try again.',
   'recipient-limit': 'This address has reached today\'s limit of 5 plans. Try again tomorrow.',
+  'bot-check': 'The plan could not be sent. Reload the page and try again. If it keeps failing, turn off any ad blocker for this page.',
   busy: 'The email service is busy. Try again in an hour.'
 };
 const SEND_FAILED = 'The plan could not be sent. Try again in a few minutes.';
@@ -753,7 +755,8 @@ class Calculator extends DCLogic {
         for (var k of Object.keys(PRINT_KEYS)) if (k !== 'projName' && S[k] !== undefined) state[k] = S[k];
         var snap = self._usage, optIn = !!S.optIn;
         self.setState({ emailTried: false, sent: '', sendErr: '', sending: true });
-        fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, projName: (S.projName || '').trim(), optIn: optIn, agree: true, website: S.website || '', state: state }) })
+        getAppCheckToken()
+          .then(function (appCheck) { return fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, projName: (S.projName || '').trim(), optIn: optIn, agree: true, website: S.website || '', state: state, appCheck: appCheck }) }); })
           .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
           .then(function (d) {
             if (!d.ok) { self.setState({ sending: false, sendErr: SEND_ERRORS[d.error] || SEND_FAILED }); return; }
@@ -870,6 +873,7 @@ class PrintCalculator extends Calculator {
 }
 
 if (PRINT) document.documentElement.classList.add('is-print');
+else if (EMAIL_ENABLED) warmUp();
 
 fetch('template.html')
   .then((r) => { if (!r.ok) throw new Error('template ' + r.status); return r.text(); })
