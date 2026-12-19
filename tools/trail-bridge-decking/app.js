@@ -759,7 +759,7 @@ class Calculator extends DCLogic {
             if (!d.ok) { self.setState({ sending: false, sendErr: SEND_ERRORS[d.error] || SEND_FAILED }); return; }
             usageLog.event('pdf', snap);
             if (d.signedUp) usageLog.event('signup', snap);
-            self.setState({ sending: false, sent: 'Sent. Check ' + em + ' for the PDF and images. It can take a few minutes.' + (d.signedUp ? ' You are on the Storm Report email list.' : '') });
+            self.setState({ sending: false, sent: 'Sent. Check ' + em + ' for the PDF and images. It can take a few minutes.' + (d.signedUp ? ' You\'ve also signed up for the Storm Report, my personal newsletter. Watch for it in your inbox.' : '') });
           })
           .catch(function () { self.setState({ sending: false, sendErr: SEND_FAILED }); });
       },
