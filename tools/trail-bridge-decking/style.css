@@ -63,3 +63,10 @@ html.is-clear.is-print,html.is-clear.is-print body,html.is-clear.is-print #app,h
 .is-embedded .tt-root > footer{padding-left:0 !important;padding-right:6px !important}
 /* When the inputs stack above the results (phones and small tablets), the input box spans the full width like the email box above it */
 @media (max-width:991px){.tt-inputs{max-width:none !important;flex-basis:100% !important}}
+/* Email jump button: same hover as Calculate, and the arrow nudges down */
+.tt-email-btn{transition:background-color .2s,border-color .2s}
+.tt-email-btn:hover,.tt-email-btn:focus-visible{background:#1f3f27 !important;border-color:#1f3f27 !important}
+.tt-email-btn .tt-arrow{display:inline-block}
+.tt-email-btn:hover .tt-arrow,.tt-email-btn:focus-visible .tt-arrow{animation:tt-nudge .9s ease-in-out infinite}
+@keyframes tt-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.tt-email-btn:hover .tt-arrow,.tt-email-btn:focus-visible .tt-arrow{animation:none}}
