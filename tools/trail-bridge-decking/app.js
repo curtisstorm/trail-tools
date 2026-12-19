@@ -21,7 +21,9 @@ const SEND_ERRORS = {
   'bad-email': 'That email address did not work. Check it and try again.',
   'recipient-limit': 'This address has reached today\'s limit of 5 plans. Try again tomorrow.',
   'bot-check': 'The plan could not be sent. Reload the page and try again. If it keeps failing, turn off any ad blocker for this page.',
-  busy: 'The email service is busy. Try again in an hour.'
+  busy: 'The email service is busy. Try again in an hour.',
+  'daily-full': 'Too many plans have been sent today. Try again tomorrow.',
+  'monthly-full': 'Plan emails have reached this month\'s limit. Try again next month.'
 };
 const SEND_FAILED = 'The plan could not be sent. Try again in a few minutes.';
 
