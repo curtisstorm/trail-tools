@@ -9,7 +9,7 @@ const EMAIL_ENABLED = true;
 const SEND_URL = 'https://us-central1-trail-tools-6dcaa.cloudfunctions.net/sendPlan';
 const SEND_ERRORS = {
   'bad-email': 'That email address did not work. Check it and try again.',
-  'recipient-limit': 'This address has reached the limit of 3 plans a day. Try again tomorrow.',
+  'recipient-limit': 'This address has reached today\'s limit of 5 plans. Try again tomorrow.',
   busy: 'The email service is busy. Try again in an hour.'
 };
 const SEND_FAILED = 'The plan could not be sent. Try again in a few minutes.';
