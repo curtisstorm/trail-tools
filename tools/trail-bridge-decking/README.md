@@ -67,4 +67,16 @@ whether the page is embedded in another site. It records no names, email
 addresses, IP addresses or cookies. Local copies and pull request previews do
 not record anything.
 
+When a plan is emailed, the log adds a "pdf" record, and a "signup" record if
+the person asked to join the email list. These records hold the same inputs and
+results, never the email address.
+
+## Email this plan
+
+The form under the results sends a PDF of the plan, plus top and side view
+images in color and in black and white. The private trail-tools-server repo
+holds the email function. It opens this page with `?print=1` and the
+person's settings, which shows the drawings and results in print layout, then
+saves the PDF and images. Print mode does not record usage.
+
 Designed and specified by Curtis Storm. Code written with AI assistance (Claude).

@@ -4,8 +4,15 @@ import { createUsageLog } from './usage.js';
 
 const usageLog = createUsageLog();
 
-// Email features stay hidden until the email service is live.
-const EMAIL_ENABLED = false;
+// Email: the sendPlan function in the private trail-tools-server repo sends the plan.
+const EMAIL_ENABLED = true;
+const SEND_URL = 'https://us-central1-trail-tools-6dcaa.cloudfunctions.net/sendPlan';
+const SEND_ERRORS = {
+  'bad-email': 'That email address did not work. Check it and try again.',
+  'recipient-limit': 'This address has reached the limit of 3 plans a day. Try again tomorrow.',
+  busy: 'The email service is busy. Try again in an hour.'
+};
+const SEND_FAILED = 'The plan could not be sent. Try again in a few minutes.';
 
 class Calculator extends DCLogic {
   constructor(p) {
@@ -729,7 +736,7 @@ class Calculator extends DCLogic {
       projName: S.projName || '', email: S.email || '', optIn: !!S.optIn,
       hasProj: !!(S.projName || '').trim(), projTitle: (S.projName || '').trim(),
       setProjName: function (e) { self.setState({ projName: e.target.value }); },
-      setEmail: function (e) { self.setState({ email: e.target.value, sent: '' }); },
+      setEmail: function (e) { self.setState({ email: e.target.value, sent: '', sendErr: '' }); },
       toggleOptIn: function () { self.setState({ optIn: !S.optIn, sent: '' }); },
       emailErr: !!S.emailTried && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((S.email || '').trim()),
       emailStyle: 'width: 100%; min-height: 52px; padding: 0 12px; border-radius: 6px; box-sizing: border-box; font: inherit; font-size: 16px; background: #fff; ' + (S.emailTried && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((S.email || '').trim()) ? 'border: 2px solid #b3261e' : 'border: 1px solid #2b3238'),
@@ -741,8 +748,24 @@ class Calculator extends DCLogic {
       sendPdf: function () {
         var em = (S.email || '').trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || !S.agree) { self.setState({ emailTried: true, sent: '' }); return; }
-        self.setState({ emailTried: false, sent: 'Email is not connected yet. The PDF and images would be sent to ' + em + '.' + (S.optIn ? ' This address would also be added to the email list.' : '') });
+        if (S.sending) return;
+        var state = {};
+        for (var k of Object.keys(PRINT_KEYS)) if (k !== 'projName' && S[k] !== undefined) state[k] = S[k];
+        var snap = self._usage, optIn = !!S.optIn;
+        self.setState({ emailTried: false, sent: '', sendErr: '', sending: true });
+        fetch(SEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, projName: (S.projName || '').trim(), optIn: optIn, agree: true, website: S.website || '', state: state }) })
+          .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+          .then(function (d) {
+            if (!d.ok) { self.setState({ sending: false, sendErr: SEND_ERRORS[d.error] || SEND_FAILED }); return; }
+            usageLog.event('pdf', snap);
+            if (d.signedUp) usageLog.event('signup', snap);
+            self.setState({ sending: false, sent: 'Sent. Check ' + em + ' for the PDF and images. It can take a few minutes.' + (d.signedUp ? ' To join the email list, open the confirmation email from Curtis Storm and confirm.' : '') });
+          })
+          .catch(function () { self.setState({ sending: false, sendErr: SEND_FAILED }); });
       },
+      sending: !!S.sending, sendLabel: S.sending ? 'Sending...' : 'Email me the PDF',
+      sendErrMsg: !!S.sendErr, sendErrText: S.sendErr || '',
+      website: S.website || '', setWebsite: function (e) { self.setState({ website: e.target.value }); },
       toggleStr: function () { self.setState({ showStr: !S.showStr }); }, showStr: !!S.showStr,
       toggleWet: function () { self.setState({ wet: !S.wet, wetAuto: false }); },
       calculate: function () {
@@ -753,7 +776,7 @@ class Calculator extends DCLogic {
       },
       reset: function () {
         usageLog.reset();
-        self.setState({ mode: 'store', lenFt: '', lenIn: '', widFt: '', widIn: '', use: '', size: '2x6', opt: 'gap', wet: false, stocks: [8, 10, 12, 16], custom: false, tried: false, shown: false, wetAuto: false, adaEx: false, ada60: false, showStr: true, rot: false, thick: 0, projName: '', email: '', optIn: false, agree: false, sent: '', emailTried: false });
+        self.setState({ mode: 'store', lenFt: '', lenIn: '', widFt: '', widIn: '', use: '', size: '2x6', opt: 'gap', wet: false, stocks: [8, 10, 12, 16], custom: false, tried: false, shown: false, wetAuto: false, adaEx: false, ada60: false, showStr: true, rot: false, thick: 0, projName: '', email: '', optIn: false, agree: false, sent: '', emailTried: false, sendErr: '', website: '' });
         var el = document.getElementById('inputs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       },
       backToInputs: function () { var el = document.getElementById('inputs'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
@@ -782,14 +805,56 @@ class Calculator extends DCLogic {
       rs: rs,
       hasWarn: warns.length > 0, warn: warns.join(' '),
       d: d,
+      printDate: PRINT ? new Date().toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'long', day: 'numeric', year: 'numeric' }) : '',
       emailOn: EMAIL_ENABLED
     };
   }
 }
 
+// Print mode (?print=1): the email service opens the page this way to make the
+// PDF and drawing images. The calculator's settings arrive in the URL hash.
+const PRINT_KEYS = {
+  mode: ['store', 'mill'], use: ['multi', 'ada', 'mtb', 'amtb', 'debris'], opt: ['gap', 'board'], units: ['ftin', 'in'],
+  lenFt: 'num', lenIn: 'num', widFt: 'num', widIn: 'num', size: 'size', thick: [0, 2, 3], stocks: 'stocks',
+  wet: 'bool', custom: 'bool', adaEx: 'bool', ada60: 'bool', showStr: 'bool', rot: 'bool', projName: 'text'
+};
+
+export function cleanPrintState(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const k of Object.keys(PRINT_KEYS)) {
+    const rule = PRINT_KEYS[k], v = raw[k];
+    if (v === undefined) continue;
+    if (Array.isArray(rule)) { if (rule.indexOf(v) >= 0) out[k] = v; }
+    else if (rule === 'num') { if (v === '' || (typeof v !== 'boolean' && isFinite(+v) && +v >= 0 && +v <= 10000)) out[k] = v === '' ? '' : String(+v); }
+    else if (rule === 'bool') out[k] = v === true;
+    else if (rule === 'size') { if (typeof v === 'string' && /^[23]x(4|6|8|10|12)$/.test(v)) out[k] = v; }
+    else if (rule === 'stocks') { if (Array.isArray(v)) out[k] = v.filter((x) => [8, 10, 12, 14, 16].indexOf(x) >= 0); }
+    else if (rule === 'text') { if (typeof v === 'string') out[k] = v.slice(0, 80); }
+  }
+  return out;
+}
+
+const PRINT = /[?&]print=1\b/.test(location.search);
+
+class PrintCalculator extends Calculator {
+  constructor(p) {
+    super(p);
+    let raw = null;
+    try { raw = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) { raw = null; }
+    Object.assign(this.state, cleanPrintState(raw), { shown: true, tried: true });
+  }
+  componentDidMount() {
+    super.componentDidMount();
+    document.fonts.ready.then(() => { window.__pdfReady = true; });
+  }
+}
+
+if (PRINT) document.documentElement.classList.add('is-print');
+
 fetch('template.html')
   .then((r) => { if (!r.ok) throw new Error('template ' + r.status); return r.text(); })
-  .then((src) => mount(Calculator, src, document.getElementById('app')))
+  .then((src) => mount(PRINT ? PrintCalculator : Calculator, src, document.getElementById('app')))
   .catch((err) => {
     document.getElementById('app').innerHTML = '<p style="padding:24px">The calculator could not load. Refresh the page to try again.</p>';
     console.error(err);
