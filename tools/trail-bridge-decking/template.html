@@ -12,7 +12,7 @@
         <p style="margin: 0; color: #55606a">Plan the decking for a trail bridge. Enter the trail use and bridge size to get a dimensioned deck plan, buy list, cut list and install steps.</p>
       </div>
       <sc-if value="{{ emailOn }}">
-      <aside aria-label="Email the plan" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; align-items: center; background: #fff; border: 1.5px solid #2b3238; border-radius: 12px; box-shadow: 4px 4px 0 #2f5d3a; padding: 14px 20px">
+      <aside aria-label="Email the plan" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; align-items: center; background: #fff; border: 1.5px solid #2b3238; border-radius: 12px; box-shadow: 4px 4px 0 #2b3238; padding: 14px 20px">
         <img src="pdf-preview.png" alt="Sample PDF page with color and black-and-white drawing images" width="475" height="313" style="flex: 0 0 auto; width: 170px; max-width: 100%; height: auto">
         <div style="flex: 1 1 240px; min-width: 0">
           <div style="font-family: var(--font-heading, 'Barlow Semi Condensed', 'Arial Narrow', sans-serif); font-size: 22px; font-weight: 700; line-height: 1.2; color: #2C3E50"><span style="display: inline-block; vertical-align: 2px; margin-right: 6px; padding: 1px 10px; border-radius: 999px; background: #FFE95C; color: #1f2a38; font-size: 15px; letter-spacing: .5px">FREE</span>Email yourself the plan and images of the drawings</div>
@@ -254,7 +254,7 @@
         </section>
 
         <sc-if value="{{ emailOn }}">
-        <button type="button" class="pdf-hide" onClick="{{ goEmail }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #2f5d3a; color: #fff; border: 2px solid #2f5d3a; border-radius: 6px; padding: 10px 16px; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer"><span style="display: inline-block; padding: 1px 8px; border-radius: 999px; background: #FFE95C; color: #1f2a38; font-size: 13px; letter-spacing: .5px">FREE</span>Email me this plan and images of the drawings <span aria-hidden="true">&#8595;</span></button>
+        <button type="button" class="pdf-hide tt-email-btn" onClick="{{ goEmail }}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #2f5d3a; color: #fff; border: 2px solid #2f5d3a; border-radius: 6px; padding: 10px 16px; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer"><span style="display: inline-block; padding: 1px 8px; border-radius: 999px; background: #FFE95C; color: #1f2a38; font-size: 13px; letter-spacing: .5px">FREE</span>Email me this plan and images of the drawings <span class="tt-arrow" aria-hidden="true">&#8595;</span></button>
         </sc-if>
 
         <!-- CAD DRAWING -->
