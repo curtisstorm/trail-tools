@@ -62,7 +62,7 @@ Each tool's `README.md` covers:
 4. **How to use it**: the main steps.
 5. **Embedding**: the iframe snippet.
 
-End every tool README, and the tool page's footer, with this credit line:
+End every tool README with this credit line (not shown on the tool pages):
 "Designed and specified by Curtis Storm. Code written with AI assistance (Claude)."
 
 ## 5. Shared style
