@@ -6,7 +6,7 @@
   as the Trail Tools accent for buttons and selected states.
 */
 
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Sora:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Sora:wght@400;600;700&family=Courier+Prime:wght@400;700&display=swap");
 
 :root {
   /* Brand colors */
@@ -35,6 +35,7 @@
   /* Type */
   --font-body: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-heading: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif; /* page titles */
   --font-number: "Courier Prime", ui-monospace, Menlo, monospace;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 

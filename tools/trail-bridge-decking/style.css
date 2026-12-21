@@ -59,7 +59,7 @@ html.is-clear.is-print,html.is-clear.is-print body,html.is-clear.is-print #app,h
 .is-embedded .tt-root{min-height:0 !important}
 /* Embedded on a website: blend into the host page and line up with its content edges */
 .is-embedded .tt-root{background:transparent !important}
-.is-embedded .tt-root > main{padding:4px 6px 24px 0 !important}
+.is-embedded .tt-root > main{padding:54px 6px 64px 0 !important}
 .is-embedded .tt-root > footer{padding-left:0 !important;padding-right:6px !important}
 /* When the inputs stack above the results (phones and small tablets), the input box spans the full width like the email box above it */
 @media (max-width:991px){.tt-inputs{max-width:none !important;flex-basis:100% !important}}
@@ -70,3 +70,28 @@ html.is-clear.is-print,html.is-clear.is-print body,html.is-clear.is-print #app,h
 .tt-email-btn:hover .tt-arrow,.tt-email-btn:focus-visible .tt-arrow{animation:tt-nudge .9s ease-in-out infinite}
 @keyframes tt-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.tt-email-btn:hover .tt-arrow,.tt-email-btn:focus-visible .tt-arrow{animation:none}}
+
+/* Site spacing standard (curtisstorm.com brand guide).
+   Page title sits 64 / 48 / 40px below the site header. Embedded, the host page already leaves 10px above the frame, so the frame adds 54 / 38 / 30.
+   Breakpoints follow the host site: tablet 1140px, phone 544px. Embedded, the frame is 20px narrower than the window, so its breakpoints are 1120px and 524px.
+   Cards: 32px padding and 32px gaps, 24px on phones. */
+@media (max-width:1140px){
+  html:not(.is-embedded):not(.is-print) .tt-main{padding:48px 32px !important}
+  html:not(.is-embedded):not(.is-print) .tt-title{font-size:48px !important}
+}
+@media (max-width:544px){
+  html:not(.is-embedded):not(.is-print) .tt-main{padding:40px 24px 48px !important}
+  html:not(.is-embedded):not(.is-print) .tt-title{font-size:40px !important}
+  html:not(.is-embedded):not(.is-print) .tt-layout,html:not(.is-embedded):not(.is-print) .tt-stack{gap:24px !important}
+  html:not(.is-embedded):not(.is-print) .tt-card{padding:24px !important}
+}
+@media (max-width:1120px){
+  .is-embedded .tt-root > main{padding:38px 32px 48px !important}
+  .is-embedded .tt-title{font-size:48px !important}
+}
+@media (max-width:524px){
+  .is-embedded .tt-root > main{padding:30px 24px 48px !important}
+  .is-embedded .tt-title{font-size:40px !important}
+  .is-embedded .tt-layout,.is-embedded .tt-stack{gap:24px !important}
+  .is-embedded .tt-card{padding:24px !important}
+}
