@@ -43,8 +43,13 @@
 
   var lastHeight = 0;
   function sendHeight(force) {
+    // Measure the page content, not the document: the document is never
+    // shorter than the iframe, so it could grow but never shrink back
+    // (for example after the window is narrowed and widened again).
     var b = document.body;
-    var h = Math.ceil(Math.max(root.scrollHeight, root.getBoundingClientRect().height, b ? b.scrollHeight : 0, b ? b.getBoundingClientRect().height : 0));
+    if (!b) return;
+    var cs = window.getComputedStyle(b);
+    var h = Math.ceil(b.getBoundingClientRect().height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0));
     if (!force && h === lastHeight) return;
     lastHeight = h;
     window.parent.postMessage({ trailTools: "height", height: h }, "*");
