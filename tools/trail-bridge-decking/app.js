@@ -23,6 +23,7 @@ const SEND_ERRORS = {
   'bad-name': 'The project name can\'t include links, email addresses or code. Change it and try again.',
   'bad-length': 'The bridge length can be up to 100\'. Change the length and try again.',
   'recipient-limit': 'This address has reached today\'s limit of 5 plans. Try again tomorrow.',
+  'connection-limit': 'Your internet connection has reached today\'s limit of 10 plans. Try again tomorrow.',
   'bot-check': 'The plan could not be sent. Reload the page and try again. If it keeps failing, turn off any ad blocker for this page.',
   busy: 'The email service is busy. Try again in an hour.',
   'daily-full': 'Too many plans have been sent today. Try again tomorrow.',
