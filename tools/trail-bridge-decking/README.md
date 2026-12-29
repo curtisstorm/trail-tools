@@ -23,7 +23,7 @@ https://curtisstorm.com/free-tools/trail-bridge-decking-calculator/
 
 1. Pick the trail use. It sets the gap range.
 2. Pick store-bought (nominal) or sawmill (full-sawn) lumber.
-3. Enter the bridge length and width.
+3. Enter the bridge length (up to 100') and width (up to 16').
 4. Choose **Fewest cuts**, or pick the board width yourself.
 5. Press **Calculate**.
 
@@ -46,6 +46,7 @@ loads. Have a qualified person design the bridge structure.
 | `style.css` | Styles for this tool |
 | `embed-snippet.html` | Code to paste into the host page to embed the calculator |
 | `appcheck.js` | Bot check for the email form (Firebase App Check with reCAPTCHA Enterprise) |
+| `textcheck.js` | Keeps links and code out of the project name (the email function applies the same rules) |
 | `vendor/` | Preact 10.29.8 (MIT license); Firebase JS SDK 13.5.1 app and App Check, bundled into one file (Apache-2.0) |
 
 ## Embedding

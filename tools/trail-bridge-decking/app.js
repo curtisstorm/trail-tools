@@ -2,6 +2,7 @@
 import { DCLogic, mount } from './template.js';
 import { createUsageLog } from './usage.js';
 import { warmUp, getAppCheckToken } from './appcheck.js';
+import { hasLinkOrCode } from './textcheck.js';
 
 const usageLog = createUsageLog();
 
@@ -19,6 +20,8 @@ const EMAIL_ENABLED = true;
 const SEND_URL = 'https://us-central1-trail-tools-6dcaa.cloudfunctions.net/sendPlan';
 const SEND_ERRORS = {
   'bad-email': 'That email address did not work. Check it and try again.',
+  'bad-name': 'The project name can\'t include links, email addresses or code. Change it and try again.',
+  'bad-length': 'The bridge length can be up to 100\'. Change the length and try again.',
   'recipient-limit': 'This address has reached today\'s limit of 5 plans. Try again tomorrow.',
   'bot-check': 'The plan could not be sent. Reload the page and try again. If it keeps failing, turn off any ad blocker for this page.',
   busy: 'The email service is busy. Try again in an hour.',
@@ -150,8 +153,9 @@ class Calculator extends DCLogic {
     var adaNarrow = minW > 0 && ((+S.widFt || 0) * 12 + (+S.widIn || 0)) > 0 && ((+S.widFt || 0) * 12 + (+S.widIn || 0)) < minW;
     var needThick = S.mode === 'mill' && !S.thick, thickErr = needThick && !!S.tried;
     var tooWide = (+S.widFt || 0) * 12 + (+S.widIn || 0) > 192;
+    var tooLong = (+S.lenFt || 0) * 12 + (+S.lenIn || 0) > 1200;
     var noLength = !((+S.lenFt || 0) * 12 + (+S.lenIn || 0) > 0), noWidth = !((+S.widFt || 0) * 12 + (+S.widIn || 0) > 0);
-    var blocked = noLen || adaNarrow || needThick || tooWide || noLength || noWidth;
+    var blocked = noLen || adaNarrow || needThick || tooWide || tooLong || noLength || noWidth;
     var STOCKS = (S.stocks && S.stocks.length ? S.stocks : [8, 10, 12]).slice().sort(function (a, b) { return a - b; });
     var stockRows = [8, 10, 12, 14, 16].map(function (ft) {
       var on = (S.stocks || []).indexOf(ft) >= 0;
@@ -751,6 +755,7 @@ class Calculator extends DCLogic {
       setProjName: function (e) { self.setState({ projName: e.target.value }); },
       setEmail: function (e) { self.setState({ email: e.target.value, sent: '', sendErr: '' }); },
       toggleOptIn: function () { self.setState({ optIn: !S.optIn, sent: '' }); },
+      nameErr: hasLinkOrCode(S.projName || ''),
       emailErr: !!S.emailTried && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((S.email || '').trim()),
       emailStyle: 'width: 100%; min-height: 52px; padding: 0 12px; border-radius: 6px; box-sizing: border-box; font: inherit; font-size: 16px; background: #fff; ' + (S.emailTried && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((S.email || '').trim()) ? 'border: 2px solid #b3261e' : 'border: 1px solid #2b3238'),
       agree: !!S.agree, agreeErr: !!S.emailTried && !S.agree,
@@ -761,6 +766,7 @@ class Calculator extends DCLogic {
       sendPdf: function () {
         var em = (S.email || '').trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || !S.agree) { self.setState({ emailTried: true, sent: '' }); return; }
+        if (hasLinkOrCode(S.projName || '')) { self.setState({ sent: '' }); var nw = document.getElementById('name-warn'); if (nw) scrollToEl(nw, 'center'); return; }
         if (S.sending) return;
         var state = {};
         for (var k of Object.keys(PRINT_KEYS)) if (k !== 'projName' && S[k] !== undefined) state[k] = S[k];
@@ -783,7 +789,7 @@ class Calculator extends DCLogic {
       toggleStr: function () { self.setState({ showStr: !S.showStr }); }, showStr: !!S.showStr,
       toggleWet: function () { self.setState({ wet: !S.wet, wetAuto: false }); },
       calculate: function () {
-        if (!S.use || blocked) { self.setState({ tried: true }); if (S.use && adaNarrow) { var aw = document.getElementById('ada-width-warn'); if (aw) scrollToEl(aw, 'center'); var wf = document.querySelector('input[aria-label^="Width"]'); if (wf) wf.focus({ preventScroll: true }); return; } if (S.use && tooWide) { var mw = document.getElementById('max-width-warn'); if (mw) scrollToEl(mw, 'center'); return; } if (S.use && needThick) { var tg = document.getElementById('thick-group'); if (tg) scrollToEl(tg, 'center'); return; } if (S.use && (noLength || noWidth)) { var lf = document.querySelector('input[aria-label^="' + (noLength ? 'Length' : 'Width') + '"]'); if (lf) { scrollToEl(lf, 'center'); lf.focus({ preventScroll: true }); } return; } if (S.use) return; var sel = document.querySelector('#inputs select'); if (sel) sel.focus(); return; }
+        if (!S.use || blocked) { self.setState({ tried: true }); if (S.use && adaNarrow) { var aw = document.getElementById('ada-width-warn'); if (aw) scrollToEl(aw, 'center'); var wf = document.querySelector('input[aria-label^="Width"]'); if (wf) wf.focus({ preventScroll: true }); return; } if (S.use && tooWide) { var mw = document.getElementById('max-width-warn'); if (mw) scrollToEl(mw, 'center'); return; } if (S.use && tooLong) { var ml = document.getElementById('max-length-warn'); if (ml) scrollToEl(ml, 'center'); return; } if (S.use && needThick) { var tg = document.getElementById('thick-group'); if (tg) scrollToEl(tg, 'center'); return; } if (S.use && (noLength || noWidth)) { var lf = document.querySelector('input[aria-label^="' + (noLength ? 'Length' : 'Width') + '"]'); if (lf) { scrollToEl(lf, 'center'); lf.focus({ preventScroll: true }); } return; } if (S.use) return; var sel = document.querySelector('#inputs select'); if (sel) sel.focus(); return; }
         self.setState({ calcs: (S.calcs || 0) + 1, shown: true }); // one counted calculation
         usageLog.calculate(self._usage);
         var el = document.getElementById('results'); if (el) scrollToEl(el, 'start');
@@ -820,7 +826,7 @@ class Calculator extends DCLogic {
       },
       backToInputs: function () { var el = document.getElementById('inputs'); if (el) scrollToEl(el, 'start'); },
       uses: USES, hasUse: hasUse && !blocked && !!S.shown, needUse: !(hasUse && !blocked && S.shown),
-      tooWide: tooWide,
+      tooWide: tooWide, tooLong: tooLong,
       adaWidRole: adaNarrow ? 'alert' : 'note',
       hasMinW: minW > 0,
       adaWidText: S.use === 'amtb'

@@ -114,17 +114,20 @@
           </div>
           <sc-if value="{{ isFtIn }}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; gap: 8px">
-            <label style="flex: 1; display: flex; align-items: center; gap: 6px"><input type="number" min="1" value="{{ lenFt }}" onChange="{{ setLenFt }}" aria-label="Length feet" style="width: 100%; min-height: 52px; padding: 0 10px; border: 1px solid #dee1e4; border-radius: 6px; box-sizing: border-box"><span style="color: #55606a">ft</span></label>
+            <label style="flex: 1; display: flex; align-items: center; gap: 6px"><input type="number" min="1" max="100" value="{{ lenFt }}" onChange="{{ setLenFt }}" aria-label="Length feet" style="width: 100%; min-height: 52px; padding: 0 10px; border: 1px solid #dee1e4; border-radius: 6px; box-sizing: border-box"><span style="color: #55606a">ft</span></label>
             <label style="flex: 1; display: flex; align-items: center; gap: 6px"><input type="number" min="0" max="12" step="0.25" value="{{ lenIn }}" onChange="{{ setLenIn }}" aria-label="Length inches" style="width: 100%; min-height: 52px; padding: 0 10px; border: 1px solid #dee1e4; border-radius: 6px; box-sizing: border-box"><span style="color: #55606a">in</span></label>
           </div>
           </sc-if>
           <sc-if value="{{ isIn }}" hint-placeholder-val="{{ false }}">
           <div style="display: flex; gap: 8px">
-            <label style="flex: 1; display: flex; align-items: center; gap: 6px"><input type="number" min="1" step="0.25" value="{{ lenTot }}" onChange="{{ setLenTot }}" aria-label="Length total inches" style="width: 100%; min-height: 52px; padding: 0 10px; border: 1px solid #dee1e4; border-radius: 6px; box-sizing: border-box"><span style="color: #55606a">in</span></label>
+            <label style="flex: 1; display: flex; align-items: center; gap: 6px"><input type="number" min="1" max="1200" step="0.25" value="{{ lenTot }}" onChange="{{ setLenTot }}" aria-label="Length total inches" style="width: 100%; min-height: 52px; padding: 0 10px; border: 1px solid #dee1e4; border-radius: 6px; box-sizing: border-box"><span style="color: #55606a">in</span></label>
           </div>
           </sc-if>
           <sc-if value="{{ lenErr }}" hint-placeholder-val="{{ false }}">
             <span role="alert" style="display: block; font-size: 14px; font-weight: 600; line-height: 1.45; color: #8a1c14; background: #fdecea; border-left: 4px solid #b3261e; border-radius: 4px; padding: 8px 10px">Enter the bridge length to continue.</span>
+          </sc-if>
+          <sc-if value="{{ tooLong }}" hint-placeholder-val="{{ false }}">
+              <span id="max-length-warn" role="alert" style="display: block; font-size: 14px; font-weight: 600; line-height: 1.45; color: #8a1c14; background: #fdecea; border-left: 4px solid #b3261e; border-radius: 4px; padding: 8px 10px">The bridge length can be up to 100' (1,200"). Change the length to continue.</span>
           </sc-if>
         </div>
 
@@ -428,6 +431,9 @@
           <p style="margin: 0 0 16px; font-size: 15px; color: #2b3238">Get a PDF of the plan with the top and side views, specifications, purchase list, cuts and install steps. Separate image files of both views come with it, in color and in black and white. Use it for grant proposals, fundraising and work days.</p>
           <div style="display: flex; flex-direction: column; gap: 14px; max-width: 520px">
             <label style="display: block"><span style="display: block; font-weight: 700; color: #2C3E50; margin: 0 0 6px">Project name <span style="font-weight: 600; font-size: 13px; color: #55606a">(optional)</span></span><input type="text" value="{{ projName }}" onInput="{{ setProjName }}" placeholder="Backyard Trails" maxlength="80" autocomplete="off" style="width: 100%; min-height: 52px; padding: 0 12px; border: 1px solid #2b3238; border-radius: 6px; box-sizing: border-box; font: inherit; font-size: 16px; background: #fff"></label>
+            <sc-if value="{{ nameErr }}" hint-placeholder-val="{{ false }}">
+              <span id="name-warn" role="alert" style="display: block; font-size: 14px; font-weight: 600; line-height: 1.45; color: #8a1c14; background: #fdecea; border-left: 4px solid #b3261e; border-radius: 4px; padding: 8px 10px">Use plain text for the project name. Links, email addresses and code can't be included.</span>
+            </sc-if>
             <label style="display: block"><span style="display: block; font-weight: 700; color: #2C3E50; margin: 0 0 6px">Email address</span><input type="email" value="{{ email }}" onInput="{{ setEmail }}" placeholder="name@example.com" autocomplete="email" inputmode="email" style="{{ emailStyle }}"></label>
           </div>
           <sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}">
